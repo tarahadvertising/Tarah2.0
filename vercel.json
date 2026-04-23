@@ -1,7 +1,5 @@
 {
   "version": 2,
-  "name": "tarah-advertising",
-  "alias": "tarah-advertising.vercel.app",
   "builds": [
     {
       "src": "package.json",
