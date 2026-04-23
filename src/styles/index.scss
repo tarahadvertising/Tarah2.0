@@ -13,7 +13,6 @@ $paragraph_grey: #2d333a;
       @content;
     }
   }
-
   @if $device==tablet {
     @media (min-width: 768px) and (max-width: 1024px) {
       @content;
@@ -1611,58 +1610,71 @@ div.loader_wrapper {
 
   // Hero
   .nfc-hero {
-    padding: 80px 0 60px;
-    background: #fff;
+    padding: 160px 0 120px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
 
-    .row {
-      @include media(mobile) {
-        flex-direction: column-reverse;
-      }
+    &__overlay {
+      @include absolute(0, 0, 0, 0);
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
     }
 
     &__content {
       float: left;
       width: 100%;
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto;
+      float: none;
 
       h1 {
-        font-size: 48px;
+        font-size: 56px;
         font-weight: 900;
         color: $tarah_red;
         line-height: 1.1;
         margin-bottom: 15px;
 
         @include media(mobile) {
-          font-size: 32px;
-          text-align: center;
+          font-size: 36px;
         }
 
         @include media(tablet-portrait) {
-          font-size: 38px;
+          font-size: 44px;
         }
       }
 
       h2 {
         font-size: 18px;
-        font-weight: 600;
-        color: $heading_grey;
+        font-weight: 500;
+        color: #ddd;
         margin-bottom: 20px;
-        line-height: 1.5;
+        line-height: 1.6;
 
         @include media(mobile) {
-          font-size: 15px;
-          text-align: center;
+          font-size: 14px;
         }
       }
 
       p {
         font-size: 15px;
-        color: $paragraph_grey;
+        color: #bbb;
         line-height: 1.8;
-        margin-bottom: 25px;
+        margin-bottom: 30px;
 
         @include media(mobile) {
           font-size: 14px;
-          text-align: center;
         }
       }
     }
@@ -1670,36 +1682,22 @@ div.loader_wrapper {
     &__buttons {
       display: flex;
       gap: 15px;
-      float: left;
-      width: auto;
+      justify-content: center;
+      width: 100%;
 
       @include media(mobile) {
-        float: none;
-        justify-content: center;
-        width: 100%;
-      }
-    }
-
-    &__image {
-      float: left;
-      width: 100%;
-      text-align: center;
-
-      img {
-        width: 85%;
-        max-width: 400px;
-        border-radius: 12px;
-        float: none;
-
-        @include media(mobile) {
-          width: 60%;
-          margin-bottom: 30px;
-        }
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
       }
     }
 
     @include media(mobile) {
-      padding: 40px 0 30px;
+      padding: 100px 0 60px;
+    }
+
+    @include media(tablet-portrait) {
+      padding: 130px 0 80px;
     }
   }
 
@@ -1827,11 +1825,10 @@ div.loader_wrapper {
       flex: 1;
       position: relative;
       float: left;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s ease;
 
       &:hover {
         transform: translateY(-5px);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
       }
 
       @include media(mobile) {
@@ -1839,7 +1836,6 @@ div.loader_wrapper {
         padding: 25px 15px;
       }
     }
-
     &__step-number {
       width: 35px;
       height: 35px;
@@ -1861,8 +1857,8 @@ div.loader_wrapper {
       margin-bottom: 15px;
 
       img {
-        width: 120px;
-        height: 120px;
+        width: 150px;
+        height: 150px;
         object-fit: contain;
         border-radius: 10px;
         float: none;
@@ -1871,8 +1867,8 @@ div.loader_wrapper {
         padding: 5px;
 
         @include media(mobile) {
-          width: 90px;
-          height: 90px;
+          width: 110px;
+          height: 110px;
         }
       }
     }
@@ -1920,14 +1916,32 @@ div.loader_wrapper {
       font-weight: 800;
       color: $heading_grey;
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 20px;
 
       @include media(mobile) {
         font-size: 22px;
-        margin-bottom: 25px;
+        margin-bottom: 15px;
       }
     }
 
+    > .container > .nfc-products__subtitle {
+      text-align: center;
+      font-size: 16px;
+      color: $paragraph_grey;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      float: none !important;
+      width: auto !important;
+
+      @include media(mobile) {
+        font-size: 14px;
+        margin-bottom: 25px;
+        padding: 0 10px;
+      }
+    }
     @include media(mobile) {
       padding: 40px 0;
     }
@@ -1965,24 +1979,42 @@ div.loader_wrapper {
       grid-template-columns: repeat(3, 1fr);
     }
   }
-
   .nfc-products__card {
     background: #fff;
     border-radius: 10px;
     padding: 25px 15px;
     text-align: center;
     border: 1px solid #eee;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease;
     float: left;
     width: 100%;
 
     &:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     }
 
     @include media(mobile) {
       padding: 15px 10px;
+    }
+  }
+
+  .nfc-products__order {
+    float: left;
+    width: 100%;
+    text-align: center;
+    margin-top: 40px;
+
+    a {
+      float: none;
+      display: inline-block;
+
+      @include media(mobile) {
+        width: auto;
+      }
+    }
+
+    @include media(mobile) {
+      margin-top: 25px;
     }
   }
 
@@ -2127,11 +2159,10 @@ div.loader_wrapper {
       border: 1px solid #eee;
       float: left;
       width: 100%;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s ease;
 
       &:hover {
         transform: translateY(-5px);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
       }
 
       &--featured {
