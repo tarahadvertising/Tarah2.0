@@ -1,10 +1,14 @@
 {
-  "name": "prava",
+  "name": "tarah-advertising",
   "version": "3.0.2",
-  "description": "portfolio",
-  "main": "index.js",
+  "description": "Tarah Advertising - Strategic Advertising & Branding in Dubai",
+  "homepage": "https://tarah-advertising.vercel.app",
   "author": "rafeeqtalr",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Farhananoushadpp/Tarahad.git"
+  },
   "scripts": {
     "start": "cross-env NODE_ENV=development webpack serve --config config/webpack.dev.js",
     "build": "cross-env NODE_ENV=production webpack --config config/webpack.prod.js",
