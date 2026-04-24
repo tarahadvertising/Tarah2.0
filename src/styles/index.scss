@@ -1634,10 +1634,8 @@ div.loader_wrapper {
     &__content {
       float: left;
       width: 100%;
-      text-align: center;
+      text-align: left;
       max-width: 750px;
-      margin: 0 auto;
-      float: none;
 
       h1 {
         font-size: 56px;
@@ -1682,18 +1680,38 @@ div.loader_wrapper {
     &__buttons {
       display: flex;
       gap: 15px;
-      justify-content: center;
+      justify-content: flex-start;
       width: 100%;
 
       @include media(mobile) {
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         gap: 10px;
+
+        a {
+          width: 100%;
+          text-align: center;
+        }
       }
     }
 
     @include media(mobile) {
       padding: 100px 0 60px;
+
+      &__content {
+        h1 {
+          font-size: 32px;
+          line-height: 1.2;
+        }
+
+        h2 {
+          font-size: 16px;
+        }
+
+        p {
+          font-size: 14px;
+        }
+      }
     }
 
     @include media(tablet-portrait) {
@@ -1743,6 +1761,11 @@ div.loader_wrapper {
           font-size: 15px;
           color: $paragraph_grey;
           width: 100%;
+
+          @include media(mobile) {
+            font-size: 14px;
+            padding: 5px 0 5px 18px;
+          }
 
           &::before {
             content: '';
@@ -1857,18 +1880,18 @@ div.loader_wrapper {
       margin-bottom: 15px;
 
       img {
-        width: 150px;
-        height: 150px;
+        width: 300px;
+        height: 300px;
         object-fit: contain;
         border-radius: 10px;
         float: none;
         display: inline-block;
         background: #f9f9f9;
-        padding: 5px;
+        padding: 8px;
 
         @include media(mobile) {
-          width: 110px;
-          height: 110px;
+          width: 140px;
+          height: 140px;
         }
       }
     }
@@ -2009,7 +2032,8 @@ div.loader_wrapper {
       display: inline-block;
 
       @include media(mobile) {
-        width: auto;
+        width: 100%;
+        max-width: 280px;
       }
     }
 
