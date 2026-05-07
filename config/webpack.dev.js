@@ -16,6 +16,10 @@ module.exports = merge(common, {
     compress: true,
     hot: true,
     port: 8080,
+    static: {
+      directory: require('path').resolve(__dirname, '../public'),
+      publicPath: '/public',
+    },
   },
 
   module: {

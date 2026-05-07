@@ -153,9 +153,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   toggler.addEventListener('click', function () {
     if (toggler.getAttribute('aria-expanded') === 'true') {
-      icon.style.backgroundImage = "url('../public/images/close.svg')"
+      icon.style.backgroundImage = "url('/public/images/close.svg')"
     } else {
-      icon.style.backgroundImage = "url('../public/images/open.svg')"
+      icon.style.backgroundImage = "url('/public/images/open.svg')"
     }
   })
 })
@@ -182,4 +182,97 @@ tippy('#downloadProfile', {
   theme: 'tomato',
   animation: 'scale',
   placement: 'bottom',
+})
+
+// Check if we're on mobile
+function isMobile() {
+  return window.innerWidth <= 768
+}
+
+// Mobile WhatsApp toggle functionality
+document.addEventListener('DOMContentLoaded', function () {
+  const whatsappMain = document.getElementById('whatsapp-main')
+  const mobileActions = document.getElementById('mobileActions')
+
+  if (whatsappMain && mobileActions) {
+    // Handle WhatsApp button click on mobile
+    whatsappMain.addEventListener('click', function (e) {
+      if (isMobile()) {
+        e.preventDefault()
+        mobileActions.classList.toggle('show')
+      }
+    })
+    // Close mobile actions when clicking outside
+    document.addEventListener('click', function (e) {
+      if (isMobile() && !whatsappMain.contains(e.target) && !mobileActions.contains(e.target)) {
+        mobileActions.classList.remove('show')
+      }
+    })
+
+    // Handle window resize
+    window.addEventListener('resize', function () {
+      if (!isMobile()) {
+        mobileActions.classList.remove('show')
+      }
+    })
+  }
+  // Mobile Contact Popup functionality
+  const mobileContactBtn = document.getElementById('mobileContactBtn')
+  const mobileContactPopup = document.getElementById('mobileContactPopup')
+  const mobileContactOverlay = document.getElementById('mobileContactOverlay')
+  const closeContactPopup = document.getElementById('closeContactPopup')
+
+  // Function to close popup
+  function closeContactPopupFn() {
+    if (mobileContactPopup && mobileContactOverlay) {
+      mobileContactPopup.classList.remove('show')
+      mobileContactOverlay.classList.remove('show')
+      // Restore body scroll
+      document.body.style.overflow = ''
+    }
+  }
+  if (mobileContactBtn && mobileContactPopup && mobileContactOverlay) {
+    // Open popup when Contact Us button is clicked
+    mobileContactBtn.addEventListener('click', function () {
+      mobileContactPopup.classList.add('show')
+      mobileContactOverlay.classList.add('show')
+      // Prevent body scroll when popup is open
+      document.body.style.overflow = 'hidden'
+    })
+
+    // Close popup when close button is clicked
+    closeContactPopup.addEventListener('click', function () {
+      closeContactPopupFn()
+    })
+
+    // Close popup when overlay is clicked
+    mobileContactOverlay.addEventListener('click', function () {
+      closeContactPopupFn()
+    })
+
+    // Handle tel: links - close popup and allow call
+    const callLinks = mobileContactPopup.querySelectorAll('a[href^="tel:"]')
+    callLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        // Close the popup immediately
+        closeContactPopupFn()
+        // Allow the tel: link to work normally
+        // No preventDefault - let the browser handle the tel: protocol
+      })
+    })
+
+    // Close popup when Escape key is pressed
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileContactPopup.classList.contains('show')) {
+        closeContactPopupFn()
+      }
+    })
+
+    // Handle window resize - close popup on desktop
+    window.addEventListener('resize', function () {
+      if (!isMobile() && mobileContactPopup.classList.contains('show')) {
+        closeContactPopupFn()
+      }
+    })
+  }
 })

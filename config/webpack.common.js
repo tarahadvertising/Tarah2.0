@@ -25,7 +25,7 @@ module.exports = {
       patterns: [
         {
           from: paths.public,
-          to: 'public/images',
+          to: 'public',
           globOptions: {
             ignore: ['*.DS_Store'],
           },
@@ -48,6 +48,34 @@ module.exports = {
       favicon: paths.src + '/images/favicon.png',
       template: paths.src + '/nfc.html', // template file
       filename: 'nfc.html', // output file
+    }),
+
+    new HtmlWebpackPlugin({
+      title: 'About Us - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/about.html', // template file
+      filename: 'about.html', // output file
+    }),
+
+    new HtmlWebpackPlugin({
+      title: 'Contact Us - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/contact.html', // template file
+      filename: 'contact.html', // output file
+    }),
+
+    new HtmlWebpackPlugin({
+      title: 'Name Board Services - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/nameboard.html', // template file
+      filename: 'nameboard.html', // output file
+    }),
+
+    new HtmlWebpackPlugin({
+      title: 'Blog - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/blog.html', // template file
+      filename: 'blog.html', // output file
     }),
 
     new webpack.ProvidePlugin({
