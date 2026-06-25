@@ -2,6 +2,7 @@ const { CleanWebpackPlugin } = require('clean-webpack-plugin')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const webpack = require('webpack')
+const path = require('path')
 
 const paths = require('./paths')
 
@@ -27,7 +28,15 @@ module.exports = {
           from: paths.public,
           to: 'public',
           globOptions: {
-            ignore: ['*.DS_Store'],
+            ignore: ['*.DS_Store', '*.webp'],
+          },
+          noErrorOnMissing: true,
+        },
+        {
+          from: path.resolve(paths.public, 'images'),
+          to: 'public/images',
+          globOptions: {
+            ignore: ['*.DS_Store', '*.webp'],
           },
           noErrorOnMissing: true,
         },
@@ -78,6 +87,27 @@ module.exports = {
       filename: 'blog.html', // output file
     }),
 
+    new HtmlWebpackPlugin({
+      title: 'Web Design Services - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/web-design.html', // template file
+      filename: 'web-design.html', // output file
+    }),
+
+    new HtmlWebpackPlugin({
+      title: 'Advertising Solutions - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/advertising.html', // template file
+      filename: 'advertising.html', // output file
+    }),
+
+    new HtmlWebpackPlugin({
+      title: 'Our Works - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/works.html', // template file
+      filename: 'works.html', // output file
+    }),
+
     new webpack.ProvidePlugin({
       $: 'jquery',
       jQuery: 'jquery',
@@ -89,6 +119,9 @@ module.exports = {
     rules: [
       // JavaScript: Use Babel to transpile JavaScript files
       { test: /\.js$/, use: ['babel-loader'] },
+
+      // HTML: Use raw-loader to import HTML partials
+      { test: /\.html$/, use: ['raw-loader'] },
 
       // Fonts and SVGs: Inline files
       { test: /\.(woff(2)?|eot|ttf|otf|svg|)$/, type: 'asset/inline' },

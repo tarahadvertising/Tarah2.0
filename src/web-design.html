@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <meta name="title" content="Web Design Services - Professional Website Design in Dubai" />
+    <meta
+      name="description"
+      content="Professional web design services in Dubai — business websites, landing pages, ecommerce, portfolio sites & website redesign with modern UI/UX."
+    />
+    <meta
+      name="keywords"
+      content="Web Design Dubai, Website Design, Landing Pages, Ecommerce Website, Portfolio Website, Website Redesign, UI UX Design Dubai"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="language" content="English" />
+    <meta name="author" content="Tarah Advertising" />
+    <meta property="og:title" content="Web Design Services - Tarah Advertising" />
+    <meta
+      property="og:description"
+      content="Professional web design services for businesses in Dubai. Modern, responsive, and high-converting websites."
+    />
+    <meta property="og:image" content="http://tarah.ae/public/images/card.png" />
+    <meta property="og:url" content="https://www.tarah.ae/web-design" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#cf2037" />
+
+    <!-- Inline critical CSS for page loader -->
+    <style>
+      .loader_wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 11111;
+      }
+      .loader {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        height: 100px;
+        width: 0;
+        border-bottom: 3px solid #cf2037;
+        box-sizing: border-box;
+        animation: drawLine 4s linear infinite;
+      }
+      .loader:before {
+        content: '';
+        position: absolute;
+        left: calc(100% + 14px);
+        bottom: -6px;
+        width: 16px;
+        height: 100px;
+        border-radius: 20px 20px 50px 50px;
+        background-repeat: no-repeat;
+        background-image: linear-gradient(#cf2037 6px, transparent 0),
+          linear-gradient(45deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+          linear-gradient(315deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+          linear-gradient(to bottom, #fff 10%, #cf2037 10%, #cf2037 90%, #fff 90%);
+        background-size: 3px 3px, 8px 8px, 8px 8px, 16px 88px;
+        background-position: center bottom, left 88px, right 88px, left top;
+        transform: rotate(25deg);
+        animation: pencilRot 4s linear infinite;
+      }
+      @keyframes drawLine {
+        0%,
+        100% {
+          width: 0;
+        }
+        45%,
+        55% {
+          width: 200px;
+        }
+      }
+      @keyframes pencilRot {
+        0%,
+        45% {
+          bottom: -6px;
+          left: calc(100% + 14px);
+          transform: rotate(25deg);
+        }
+        55%,
+        100% {
+          bottom: -12px;
+          left: calc(100% + 16px);
+          transform: rotate(220deg);
+        }
+      }
+      .wrapper {
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+      body {
+        font-family: poppins, sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      * {
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader_wrapper" id="loader">
+      <span class="loader"></span>
+    </div>
+    <div class="wrapper nfc-page" id="contents">
+      <div id="header-component"></div>
+
+      <!-- Hero Section -->
+      <section class="nfc-hero" style="background-image: url('/public/images/nfc/banner.webp')">
+        <div class="nfc-hero__overlay"></div>
+        <div class="container">
+          <div class="nfc-hero__content" data-aos="fade-up">
+            <h1>Web Design Services</h1>
+            <h2>Modern, Responsive & High-Converting Websites for Businesses in Dubai</h2>
+            <p>
+              We design and develop stunning websites that drive results. From business sites to
+              ecommerce </br> platforms — crafted with modern UI/UX to elevate your brand online.
+            </p>
+            <div class="nfc-hero__buttons">
+              <a href="#wd-services" class="nfc-btn nfc-btn--primary">Our Services</a>
+              <a
+                target="_blank"
+                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'm interested in your web design services. Please share details."
+                class="nfc-btn nfc-btn--outline"
+                >Get a Quote</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section class="nfc-products" id="wd-services">
+        <div class="container">
+          <h2 data-aos="fade-up">Our Web Design Services</h2>
+          <p class="nfc-products__subtitle" data-aos="fade-up" data-aos-delay="100">
+            We create custom websites tailored to your business needs with cutting-edge technology and design
+          </p>
+          <div class="nfc-products__grid">
+            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="100">
+              <div class="nfc-products__card-img">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="3" width="20" height="14" rx="2" stroke="#cf2037" stroke-width="1.5"/>
+                  <path d="M8 21h8M12 17v4" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h4>Business Website Design</h4>
+              <p class="nfc-products__card-desc">
+                Professional corporate websites that establish credibility and drive customer engagement.
+              </p>
+            </div>
+            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="200">
+              <div class="nfc-products__card-img">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>Landing Pages</h4>
+              <p class="nfc-products__card-desc">
+                High-converting landing pages designed to capture leads and maximize ROI from campaigns.
+              </p>
+            </div>
+            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="300">
+              <div class="nfc-products__card-img">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="9" cy="21" r="1" stroke="#cf2037" stroke-width="1.5"/>
+                  <circle cx="20" cy="21" r="1" stroke="#cf2037" stroke-width="1.5"/>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>Ecommerce Websites</h4>
+              <p class="nfc-products__card-desc">
+                Full-featured online stores with secure payments, product management, and seamless UX.
+              </p>
+            </div>
+            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="400">
+              <div class="nfc-products__card-img">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="20" height="20" rx="2" stroke="#cf2037" stroke-width="1.5"/>
+                  <path d="M7 2v20M2 12h5M17 2v20M19 12h3" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h4>Portfolio Websites</h4>
+              <p class="nfc-products__card-desc">
+                Showcase your work beautifully with stunning portfolio websites that leave a lasting impression.
+              </p>
+            </div>
+          </div>
+          <div class="nfc-products__order" data-aos="fade-up">
+            <a
+              target="_blank"
+              href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'm interested in your web design services. Please share details."
+              class="nfc-btn nfc-btn--primary"
+              >Get Started</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Website Redesign Section -->
+      <section class="what_we_do">
+        <div class="container">
+          <div class="service left" style="margin-top: 10px">
+            <div class="row">
+              <div class="col-lg-4">
+                <div class="service_img">
+                  <svg data-aos="fade-right" width="300" height="300" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="padding: 60px; background: #f9f9f9; border-radius: 12px;">
+                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.78 7.78 5.5 5.5 0 017.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="service-img-btn-container d-lg-none" data-aos="fade-up" data-aos-delay="200">
+                    <a
+                      target="_blank"
+                      href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to discuss a website redesign project. Please share details."
+                      class="nfc-btn nfc-btn--primary"
+                      >Get a Quote</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <div class="service_text">
+                  <h1>Website Redesign</h1>
+                  <div class="content" data-aos="fade-left">
+                    <p>
+                      Is your website outdated? We transform existing websites into modern,
+                      high-performing digital experiences that align with current design trends
+                      and user expectations.
+                    </p>
+                    <ul class="service_points">
+                      <li>
+                        <p><span>Modern UI/UX :</span> Fresh, contemporary design language</p>
+                      </li>
+                      <li>
+                        <p><span>Performance :</span> Faster load times & better Core Web Vitals</p>
+                      </li>
+                      <li>
+                        <p><span>Mobile-First :</span> Responsive across all devices</p>
+                      </li>
+                      <li>
+                        <p><span>SEO Optimized :</span> Built for search engine visibility</p>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="service-btn-container" data-aos="fade-up" data-aos-delay="200">
+                    <a
+                      target="_blank"
+                      href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to discuss a website redesign project. Please share details."
+                      class="nfc-btn nfc-btn--primary"
+                      >Get a Quote</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="nfc-how" id="wd-features">
+        <div class="container">
+          <h2 data-aos="fade-up">Why Our Websites Stand Out</h2>
+          <div class="nfc-how__steps">
+            <div class="nfc-how__step" data-aos="fade-up" data-aos-delay="100">
+              <div class="nfc-how__step-number">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="nfc-how__step-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="padding: 15px; background: #f9f9f9; border-radius: 10px;">
+                  <rect x="5" y="2" width="14" height="20" rx="2" stroke="#cf2037" stroke-width="1.5"/>
+                  <path d="M12 18h.01" stroke="#cf2037" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h4>Responsive Design</h4>
+              <p>Perfect display on all screen sizes — mobile, tablet & desktop</p>
+            </div>
+            <div class="nfc-how__step-arrow" data-aos="fade-up" data-aos-delay="150">
+              <span>&#10140;</span>
+            </div>
+            <div class="nfc-how__step" data-aos="fade-up" data-aos-delay="200">
+              <div class="nfc-how__step-number">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="nfc-how__step-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="padding: 15px; background: #f9f9f9; border-radius: 10px;">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>Fast Loading</h4>
+              <p>Optimized for speed with top Core Web Vitals scores</p>
+            </div>
+            <div class="nfc-how__step-arrow" data-aos="fade-up" data-aos-delay="250">
+              <span>&#10140;</span>
+            </div>
+            <div class="nfc-how__step" data-aos="fade-up" data-aos-delay="300">
+              <div class="nfc-how__step-number">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="11" cy="11" r="8" stroke="#fff" stroke-width="2"/>
+                  <path d="M21 21l-4.35-4.35" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="nfc-how__step-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="padding: 15px; background: #f9f9f9; border-radius: 10px;">
+                  <circle cx="11" cy="11" r="8" stroke="#cf2037" stroke-width="1.5"/>
+                  <path d="M21 21l-4.35-4.35" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h4>SEO Friendly</h4>
+              <p>Built with best SEO practices for higher search rankings</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- More Features Grid -->
+      <section class="nfc-others" id="wd-more-features">
+        <div class="container">
+          <h2 data-aos="fade-up">Built With Modern Standards</h2>
+          <div class="nfc-products__grid nfc-products__grid--6col">
+            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="100">
+              <div class="nfc-products__card-img">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>Secure & SSL</h4>
+            </div>
+            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="150">
+              <div class="nfc-products__card-img">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="3" width="20" height="14" rx="2" stroke="#cf2037" stroke-width="1.5"/>
+                  <path d="M8 21h8M12 17v4" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h4>Modern UI/UX</h4>
+            </div>
+            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="200">
+              <div class="nfc-products__card-img">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>Clean Code</h4>
+            </div>
+            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="250">
+              <div class="nfc-products__card-img">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 12h14M12 5l7 7-7 7" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>Fast Delivery</h4>
+            </div>
+            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="300">
+              <div class="nfc-products__card-img">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" stroke="#cf2037" stroke-width="1.5"/>
+                  <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="#cf2037" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <h4>Cross-Browser</h4>
+            </div>
+            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="350">
+              <div class="nfc-products__card-img">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#cf2037" stroke-width="1.5"/>
+                  <path d="M22 6l-10 7L2 6" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>CMS Ready</h4>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfolio Section -->
+      <section class="nfc-packages" id="wd-portfolio">
+        <div class="container">
+          <h2 data-aos="fade-up">Recent Projects</h2>
+          <p class="nfc-packages__subtitle" data-aos="fade-up" data-aos-delay="100">
+            A selection of our recent web design work showcasing modern design and functionality
+          </p>
+          <div class="nfc-packages__grid">
+            <div class="nfc-packages__item" data-aos="fade-up" data-aos-delay="100">
+              <h4>Corporate Website</h4>
+              <div class="nfc-price" style="font-size: 16px; color: #cf2037;">Business & Finance</div>
+              <ul>
+                <li>Modern responsive design</li>
+                <li>Custom animations</li>
+                <li>Contact form integration</li>
+                <li>SEO optimized structure</li>
+                <li>Performance optimized</li>
+              </ul>
+              <a
+                target="_blank"
+                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like a similar corporate website design."
+                class="nfc-btn nfc-btn--outline nfc-btn--full"
+                >View Details</a
+              >
+            </div>
+            <div
+              class="nfc-packages__item nfc-packages__item--featured"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <span class="nfc-badge">Featured</span>
+              <h4>Ecommerce Platform</h4>
+              <div class="nfc-price" style="font-size: 16px; color: #cf2037;">Online Store</div>
+              <ul>
+                <li>Full ecommerce functionality</li>
+                <li>Payment gateway integration</li>
+                <li>Product management system</li>
+                <li>Order tracking & analytics</li>
+                <li>Mobile-first shopping experience</li>
+              </ul>
+              <a
+                target="_blank"
+                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like a similar ecommerce website design."
+                class="nfc-btn nfc-btn--primary nfc-btn--full"
+                >View Details</a
+              >
+            </div>
+            <div class="nfc-packages__item" data-aos="fade-up" data-aos-delay="300">
+              <h4>Landing Page</h4>
+              <div class="nfc-price" style="font-size: 16px; color: #cf2037;">Lead Generation</div>
+              <ul>
+                <li>High-conversion design</li>
+                <li>A/B testing ready</li>
+                <li>CRM integration</li>
+                <li>Analytics tracking</li>
+                <li>Fast loading speed</li>
+              </ul>
+              <a
+                target="_blank"
+                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like a similar landing page design."
+                class="nfc-btn nfc-btn--outline nfc-btn--full"
+                >View Details</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process Section -->
+      <section class="what_we_do" id="wd-process">
+        <div class="container">
+          <div class="service right" style="margin-top: 10px">
+            <div class="row">
+              <div class="col-lg-8">
+                <div class="service_text">
+                  <h1>Our Design Process</h1>
+                  <div class="content" data-aos="fade-left">
+                    <p>
+                      We follow a structured process to ensure every website we deliver exceeds
+                      expectations. From initial concept to final launch, we keep you involved
+                      at every step.
+                    </p>
+                    <ul class="service_points">
+                      <li>
+                        <p><span>1. Planning :</span> Research, strategy & wireframing</p>
+                      </li>
+                      <li>
+                        <p><span>2. Design :</span> UI/UX design & visual concepts</p>
+                      </li>
+                      <li>
+                        <p><span>3. Development :</span> Clean code & responsive build</p>
+                      </li>
+                      <li>
+                        <p><span>4. Launch :</span> Testing, optimization & go-live</p>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="service-btn-container" data-aos="fade-up" data-aos-delay="200">
+                    <a
+                      target="_blank"
+                      href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to start a web design project. Can we discuss the process?"
+                      class="nfc-btn nfc-btn--primary"
+                      >Start Your Project</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="service_img">
+                  <svg data-aos="fade-right" width="300" height="300" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="padding: 60px; background: #f9f9f9; border-radius: 12px;">
+                    <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" stroke="#cf2037" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="service-img-btn-container d-lg-none" data-aos="fade-up" data-aos-delay="200">
+                    <a
+                      target="_blank"
+                      href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to start a web design project. Can we discuss the process?"
+                      class="nfc-btn nfc-btn--primary"
+                      >Start Your Project</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="nfc-cta">
+        <div class="container">
+          <div class="nfc-cta__content" data-aos="fade-up">
+            <h2>Let's Build Your Website</h2>
+            <p>Ready to take your business online? Let's create something amazing together</p>
+            <div class="nfc-cta__buttons">
+              <a
+                target="_blank"
+                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'm interested in getting a website designed. Can you share more details?"
+                class="nfc-btn nfc-btn--white"
+                >WhatsApp Us</a
+              >
+              <a href="mailto:info@tarah.ae" class="nfc-btn nfc-btn--outline-white">Email Us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="container">
+          <ul class="footer_ul">
+            <li class="col-lg-3 col-sm-4">
+              <div class="social_media">
+                <ul>
+                  <li class="in hvr-grow">
+                    <a
+                      target="_blank"
+                      href="https://www.linkedin.com/company/tarah-advertising"
+                    ></a>
+                  </li>
+                  <li class="ig hvr-grow">
+                    <a target="_blank" href="https://www.instagram.com/tarah.ae/"></a>
+                  </li>
+                  <li class="fb hvr-grow">
+                    <a
+                      target="_blank"
+                      href="https://www.facebook.com/profile.php?id=61557939847806"
+                    ></a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="col-lg-6 col-sm-8">
+              <p>© 2025 Tarah. All rights reserved.</p>
+            </li>
+            <li class="col-lg-3"></li>
+          </ul>
+        </div>
+      </footer>
+      <div class="whatsapp">
+        <p>Let's talk about<br />your project!</p>
+        <a
+          target="_blank"
+          href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to discuss a web design project. Could you please provide me with more details? Thank you!"
+          id="whatsapp-main"
+        >
+        </a>
+        <div class="mobile-actions" id="mobileActions">
+          <a href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to discuss a web design project. Could you please provide me with more details? Thank you!" 
+             target="_blank" 
+             class="action-btn whatsapp-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Chat on WhatsApp
+          </a>
+          <a href="tel:+971581510921" 
+             class="action-btn call-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Call Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+<!-- Mobile Contact Button -->
+<button class="mobile-contact-btn" id="mobileContactBtn">
+  Contact Us
+</button>
+
+<!-- Mobile Contact Popup -->
+<div class="mobile-contact-popup" id="mobileContactPopup">
+  <div class="popup-header">
+    <h3>Contact Us</h3>
+    <button class="close-btn" id="closeContactPopup">&times;</button>
+  </div>
+  <div class="popup-content">
+    <a href="tel:+971581510921" class="contact-option call-option">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+      <div class="option-text">
+        <div class="option-title">Call Now</div>
+        <div class="option-desc">+971581510921</div>
+      </div>
+      <div class="option-arrow">→</div>
+    </a>
+    <a href="https://wa.me/971581510921?text=Hi, I'd like to discuss a web design project. Could you please provide me with more details? Thank you!" 
+       class="contact-option whatsapp-option" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="option-text">
+        <div class="option-title">WhatsApp Chat</div>
+        <div class="option-desc">Start a conversation</div>
+      </div>
+      <div class="option-arrow">→</div>
+    </a>
+  </div>
+</div>
+
+<!-- Mobile Contact Overlay -->
+<div class="mobile-contact-overlay" id="mobileContactOverlay"></div>
+
+<!-- Mobile Sticky Buttons -->
+<div class="mobile-sticky-buttons">
+  <a href="tel:+971581510921" class="mobile-call-btn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Call Now
+  </a>
+  <a href="https://wa.me/971581510921" class="mobile-whatsapp-btn" target="_blank">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    WhatsApp Now
+  </a>
+</div>
+  </body>
+</html>

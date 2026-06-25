@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Works</title>
+    <meta name="title" content="Our Works - Portfolio & Case Studies | Tarah Advertising Dubai" />
+    <meta
+      name="description"
+      content="Explore our portfolio of branding, web design, signage, NFC solutions & advertising projects. See how Tarah Advertising transforms ideas into powerful brand experiences."
+    />
+    <meta
+      name="keywords"
+      content="Advertising Portfolio Dubai, Branding Projects, Web Design Portfolio, Signage Works, NFC Solutions, Digital Marketing Cases, Tarah Advertising Works"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="language" content="English" />
+    <meta name="author" content="Tarah Advertising" />
+    <meta property="og:title" content="Our Works - Tarah Advertising" />
+    <meta
+      property="og:description"
+      content="Explore our portfolio of premium branding, web design, signage & advertising projects in Dubai."
+    />
+    <meta property="og:image" content="http://tarah.ae/public/images/card.png" />
+    <meta property="og:url" content="https://www.tarah.ae/works" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#cf2037" />
+    <!-- Optimize Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Inline critical CSS for page loader -->
+    <style>
+      .loader_wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 11111;
+      }
+      .loader {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        height: 100px;
+        width: 0;
+        border-bottom: 3px solid #cf2037;
+        box-sizing: border-box;
+        animation: drawLine 4s linear infinite;
+      }
+      .loader:before {
+        content: '';
+        position: absolute;
+        left: calc(100% + 14px);
+        bottom: -6px;
+        width: 16px;
+        height: 100px;
+        border-radius: 20px 20px 50px 50px;
+        background-repeat: no-repeat;
+        background-image: linear-gradient(#cf2037 6px, transparent 0),
+          linear-gradient(45deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+          linear-gradient(315deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+          linear-gradient(to bottom, #fff 10%, #cf2037 10%, #cf2037 90%, #fff 90%);
+        background-size: 3px 3px, 8px 8px, 8px 8px, 16px 88px;
+        background-position: center bottom, left 88px, right 88px, left top;
+        transform: rotate(25deg);
+        animation: pencilRot 4s linear infinite;
+      }
+      @keyframes drawLine {
+        0%,
+        100% {
+          width: 0;
+        }
+        45%,
+        55% {
+          width: 200px;
+        }
+      }
+      @keyframes pencilRot {
+        0%,
+        45% {
+          bottom: -6px;
+          left: calc(100% + 14px);
+          transform: rotate(25deg);
+        }
+        55%,
+        100% {
+          bottom: -12px;
+          left: calc(100% + 16px);
+          transform: rotate(220deg);
+        }
+      }
+      .wrapper {
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+      body {
+        font-family: poppins, sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      * {
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader_wrapper" id="loader">
+      <span class="loader"></span>
+    </div>
+    <div class="wrapper nfc-page" id="contents">
+      <div id="header-component"></div>
+
+      <!-- ======== HERO: KINETIC TYPOGRAPHY ======== -->
+      <section class="works-hero">
+        <div class="works-hero__bg" aria-hidden="true">
+          <img
+            src="/public/images/banner/works.webp"
+            alt="Works Hero Banner"
+            class="works-hero__banner"
+            loading="lazy"
+          />
+          <span class="works-hero__blob works-hero__blob--a"></span>
+          <span class="works-hero__blob works-hero__blob--b"></span>
+        </div>
+        <div class="container">
+          <h1 class="works-hero__kinetic" aria-label="Creative Ideas Bold Design">
+            <span class="works-hero__word" data-aos="fade-up" data-aos-delay="0">Creative</span>
+            <span
+              class="works-hero__word works-hero__word--outline"
+              data-aos="fade-up"
+              data-aos-delay="80"
+              >Ideas.</span
+            >
+            <span class="works-hero__word" data-aos="fade-up" data-aos-delay="160">Bold</span>
+            <span
+              class="works-hero__word works-hero__word--accent"
+              data-aos="fade-up"
+              data-aos-delay="240"
+              >Design.</span
+            >
+          </h1>
+          <!-- <div class="works-hero__meta" data-aos="fade-up" data-aos-delay="320">
+            <p class="works-hero__tagline">
+              A curated selection of projects where strategy meets craft &mdash; branding, web,
+              signage, NFC and beyond.
+            </p>
+            <a href="#works-grid" class="works-hero__scroll" aria-label="Scroll to works">
+              <span>Explore</span>
+              <i class="works-hero__arrow" aria-hidden="true"></i>
+            </a>
+          </div> -->
+        </div>
+      </section>
+      <!-- ======== INTRO MANIFESTO + STATS ======== -->
+      <section class="works-intro">
+        <div class="container">
+          <div class="works-intro__grid">
+            <div class="works-intro__left" data-aos="fade-right">
+              <span class="works-intro__label">Our Approach</span>
+              <h2 class="works-intro__heading">Good design <em>strengthens</em> good causes.</h2>
+            </div>
+            <div class="works-intro__right" data-aos="fade-left" data-aos-delay="100">
+              <p class="works-intro__body">
+                Every project on this page was built on a partnership &mdash; listening, strategy,
+                craft and obsession with detail. From the first sketch to the final reveal, we focus
+                on outcomes that move brands forward.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== STICKY FILTER ======== -->
+      <section class="works-filter" id="works-grid">
+        <div class="container">
+          <div class="works-filter__header" data-aos="fade-up">
+            <span class="works-filter__eyebrow">Portfolio</span>
+            <h3 class="works-filter__title">Selected Works</h3>
+          </div>
+          <div class="works-filter__bar" data-aos="fade-up" data-aos-delay="80">
+            <div class="works-filter__scroller">
+              <div class="works-filter__tabs">
+                <button class="works-filter__btn is-active" data-filter="all">
+                  All <em>12</em>
+                </button>
+                <button class="works-filter__btn" data-filter="branding">
+                  Branding <em>2</em>
+                </button>
+                <button class="works-filter__btn" data-filter="web-design">
+                  Web Design <em>2</em>
+                </button>
+                <button class="works-filter__btn" data-filter="nfc">NFC <em>2</em></button>
+                <button class="works-filter__btn" data-filter="signage">Signage <em>2</em></button>
+                <button class="works-filter__btn" data-filter="digital-marketing">
+                  Digital <em>2</em>
+                </button>
+                <button class="works-filter__btn" data-filter="printing">Print <em>1</em></button>
+                <button class="works-filter__btn" data-filter="vehicle-branding">
+                  Vehicle <em>1</em>
+                </button>
+              </div>
+            </div>
+            <span class="works-filter__total">
+              <strong id="worksVisibleCount">12</strong> projects shown
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== ASYMMETRIC PROJECT GRID ======== -->
+      <section class="works-grid">
+        <div class="container">
+          <div class="works-grid__container" id="worksGridContainer">
+            <!-- Tall card - Branding -->
+            <a
+              href="#"
+              class="works-card works-card--tall"
+              data-category="branding"
+              data-aos="fade-up"
+            >
+              <div class="works-card__media">
+                <img
+                  src="/public/images/emirates.webp"
+                  alt="Emirates Corporate Identity"
+                  loading="lazy"
+                />
+                <span class="works-card__category">Branding</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">Corporate Identity</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Regular card - Web Design -->
+            <a
+              href="#"
+              class="works-card"
+              data-category="web-design"
+              data-aos="fade-up"
+              data-aos-delay="80"
+            >
+              <div class="works-card__media">
+                <img
+                  src="/public/images/RealEstatePlatform .webp"
+                  alt="Luxury Real Estate Platform"
+                  loading="lazy"
+                />
+                <span class="works-card__category">Web Design</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">Luxury Real Estate Platform</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+            <!-- Regular card - Signage -->
+            <a
+              href="#"
+              class="works-card"
+              data-category="signage"
+              data-aos="fade-up"
+              data-aos-delay="160"
+            >
+              <div class="works-card__media">
+                <img
+                  src="/public/images/DUBAIMALLSIGN.webp"
+                  alt="Dubai Mall Signage"
+                  loading="lazy"
+                />
+                <span class="works-card__category">Signage</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">Mall Signage</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Wide card - NFC -->
+            <a href="#" class="works-card works-card--wide" data-category="nfc" data-aos="fade-up">
+              <div class="works-card__media">
+                <img
+                  src="/public/images/SmartNFCBusinessCards.webp"
+                  alt="Smart NFC Business Cards"
+                  loading="lazy"
+                />
+                <span class="works-card__category">NFC</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">Smart NFC Business Cards</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Regular card - Digital -->
+            <a
+              href="#"
+              class="works-card"
+              data-category="digital-marketing"
+              data-aos="fade-up"
+              data-aos-delay="80"
+            >
+              <div class="works-card__media">
+                <img
+                  src="/public/images/SocialMediaCampaign.webp"
+                  alt="Social Media Campaign"
+                  loading="lazy"
+                />
+                <span class="works-card__category">Digital</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">Social Media Campaign</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Regular card - Print -->
+            <a
+              href="#"
+              class="works-card"
+              data-category="printing"
+              data-aos="fade-up"
+              data-aos-delay="160"
+            >
+              <div class="works-card__media">
+                <img
+                  src="/public/images/PremiumPrintCollateral.webp"
+                  alt="Premium Print Collateral"
+                  loading="lazy"
+                />
+                <span class="works-card__category">Print</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">Premium Print Collateral</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Tall card - Vehicle -->
+            <a
+              href="#"
+              class="works-card works-card--tall"
+              data-category="vehicle-branding"
+              data-aos="fade-up"
+            >
+              <div class="works-card__media">
+                <img src="/public/images/FleetBranding.webp" alt="Fleet Branding" loading="lazy" />
+                <span class="works-card__category">Vehicle</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">Fleet Branding</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Regular card - Branding -->
+            <a
+              href="#"
+              class="works-card"
+              data-category="branding"
+              data-aos="fade-up"
+              data-aos-delay="80"
+            >
+              <div class="works-card__media">
+                <img
+                  src="/public/images/RestaurantBrandIdentity.webp"
+                  alt="Restaurant Brand Identity"
+                  loading="lazy"
+                />
+                <span class="works-card__category">Branding</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">Restaurant Brand Identity</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Regular card - Web Design -->
+            <a
+              href="#"
+              class="works-card"
+              data-category="web-design"
+              data-aos="fade-up"
+              data-aos-delay="160"
+            >
+              <div class="works-card__media">
+                <img
+                  src="/public/images/E-CommercePlatform.webp"
+                  alt="E-Commerce Platform"
+                  loading="lazy"
+                />
+                <span class="works-card__category">Web Design</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">E-Commerce Platform</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+            <!-- Wide card - Signage -->
+            <a
+              href="#"
+              class="works-card works-card--wide"
+              data-category="signage"
+              data-aos="fade-up"
+            >
+              <div class="works-card__media">
+                <img
+                  src="/public/images/CorporateOfficeSignage.webp"
+                  alt="Corporate Office Signage"
+                  loading="lazy"
+                />
+                <span class="works-card__category">Signage</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">Corporate Office Signage</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Regular card - Digital -->
+            <a
+              href="#"
+              class="works-card"
+              data-category="digital-marketing"
+              data-aos="fade-up"
+              data-aos-delay="80"
+            >
+              <div class="works-card__media">
+                <img
+                  src="/public/images/BrandLaunchCampaign.webp"
+                  alt="Brand Launch Campaign"
+                  loading="lazy"
+                />
+                <span class="works-card__category">Digital</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">Brand Launch Campaign</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Regular card - NFC -->
+            <a
+              href="#"
+              class="works-card"
+              data-category="nfc"
+              data-aos="fade-up"
+              data-aos-delay="160"
+            >
+              <div class="works-card__media">
+                <img
+                  src="/public/images/NFCEventSolution.webp"
+                  alt="NFC Event Solution"
+                  loading="lazy"
+                />
+                <span class="works-card__category">NFC</span>
+              </div>
+              <div class="works-card__body">
+                <h3 class="works-card__title">NFC Event Solution</h3>
+                <span class="works-card__view">
+                  <span>View</span>
+                  <i class="works-card__arrow" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <div class="works-grid__empty" id="worksEmpty" hidden>
+            <span class="works-grid__empty-icon" aria-hidden="true"></span>
+            <h4>No projects match this filter yet.</h4>
+            <p>Try another category or reach out &mdash; we'd love to build it with you.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== FEATURED SPOTLIGHT ======== -->
+      <section class="works-spotlight">
+        <div class="container">
+          <div class="works-spotlight__grid">
+            <div class="works-spotlight__content" data-aos="fade-right">
+              <span class="works-spotlight__eyebrow">Case Study · Spotlight</span>
+              <h2 class="works-spotlight__heading">Emirates Group, <em>reimagined.</em></h2>
+              <p class="works-spotlight__lead">
+                A complete brand transformation &mdash; from a fresh visual identity system to a
+                world-class digital experience &mdash; built to scale across every touchpoint.
+              </p>
+              <div class="works-spotlight__metrics">
+                <div class="works-spotlight__metric">
+                  <span class="works-spotlight__metric-row">
+                    <strong class="works-spotlight__metric-num" data-target="180">0</strong>
+                    <span>%</span>
+                  </span>
+                  <small>Brand Recall</small>
+                </div>
+                <div class="works-spotlight__metric">
+                  <span class="works-spotlight__metric-row">
+                    <strong class="works-spotlight__metric-num" data-target="3">0</strong>
+                    <span>x</span>
+                  </span>
+                  <small>Engagement</small>
+                </div>
+                <div class="works-spotlight__metric">
+                  <span class="works-spotlight__metric-row">
+                    <strong class="works-spotlight__metric-num" data-target="1">0</strong>
+                    <span>wk</span>
+                  </span>
+                  <small>Delivery</small>
+                </div>
+              </div>
+              <a href="#" class="works-spotlight__cta">
+                Read the case study
+                <i class="works-spotlight__arrow" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div class="works-spotlight__visual" data-aos="fade-left">
+              <img
+                src="/public/images/web.webp"
+                alt="Emirates Group brand transformation"
+                loading="lazy"
+              />
+              <span class="works-spotlight__tag">Branding · Web · Print</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== CTA ======== -->
+      <section class="nfc-cta">
+        <div class="container">
+          <div class="nfc-cta__content" data-aos="fade-up">
+            <h2>Have an idea? Let's bring it to life!</h2>
+            <p>
+              From concept to execution, we're here to transform your vision into reality. Let's
+              create something amazing together.
+            </p>
+            <!-- <div class="nfc-cta__buttons">
+              <a
+                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to start a project with Tarah Advertising. Please share details."
+                target="_blank"
+                rel="noopener"
+                class="nfc-btn nfc-btn--primary"
+              >
+                Start Your Project
+              </a>
+              <a href="contact.html" class="nfc-btn nfc-btn--outline"> Get in Touch </a>
+            </div> -->
+            <div class="nfc-cta__buttons">
+              <a
+                target="_blank"
+                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to start a project with Tarah Advertising. Please share details."
+                class="nfc-btn nfc-btn--white"
+                >Start Your Project</a
+              >
+              <a target="_blank" href="contact.html" class="nfc-btn nfc-btn--outline-white"
+                >Get in Touch</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="footer-component"></div>
+    </div>
+  </body>
+</html>

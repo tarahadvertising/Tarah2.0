@@ -27,84 +27,92 @@
     <meta property="og:url" content="https://www.tarah.ae/contact" />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#cf2037" />
+
+    <!-- Inline critical CSS for page loader -->
+    <style>
+      .loader_wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 11111;
+      }
+      .loader {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        height: 100px;
+        width: 0;
+        border-bottom: 3px solid #cf2037;
+        box-sizing: border-box;
+        animation: drawLine 4s linear infinite;
+      }
+      .loader:before {
+        content: '';
+        position: absolute;
+        left: calc(100% + 14px);
+        bottom: -6px;
+        width: 16px;
+        height: 100px;
+        border-radius: 20px 20px 50px 50px;
+        background-repeat: no-repeat;
+        background-image: linear-gradient(#cf2037 6px, transparent 0),
+          linear-gradient(45deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+          linear-gradient(315deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+          linear-gradient(to bottom, #fff 10%, #cf2037 10%, #cf2037 90%, #fff 90%);
+        background-size: 3px 3px, 8px 8px, 8px 8px, 16px 88px;
+        background-position: center bottom, left 88px, right 88px, left top;
+        transform: rotate(25deg);
+        animation: pencilRot 4s linear infinite;
+      }
+      @keyframes drawLine {
+        0%,
+        100% {
+          width: 0;
+        }
+        45%,
+        55% {
+          width: 200px;
+        }
+      }
+      @keyframes pencilRot {
+        0%,
+        45% {
+          bottom: -6px;
+          left: calc(100% + 14px);
+          transform: rotate(25deg);
+        }
+        55%,
+        100% {
+          bottom: -12px;
+          left: calc(100% + 16px);
+          transform: rotate(220deg);
+        }
+      }
+      .wrapper {
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+      body {
+        font-family: poppins, sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      * {
+        box-sizing: border-box;
+      }
+    </style>
   </head>
   <body>
     <div class="loader_wrapper" id="loader">
       <span class="loader"></span>
     </div>
     <div class="wrapper nfc-page contact-page" id="contents">
-      <header id="header">
-        <div class="container">
-          <a href="index.html" class="logo" id="logo"></a>
-          <div class="download_profile">
-            <a target="_blank" class="hvr-bounce-in" href="/public/tarah_profile.pdf">
-              <img src="/public/images/pdf_white.svg" alt="pdf icon" />
-              Download Profile
-            </a>
-          </div>
-          <div class="navigation">
-            <nav class="navbar navbar-expand-lg navbar-expand-md">
-              <div class="container-fluid">
-                <button
-                  class="navbar-toggler"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#navbarSupportedContent"
-                  aria-controls="navbarSupportedContent"
-                  aria-expanded="false"
-                  aria-label="Toggle navigation"
-                >
-                  <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                  <ul class="menu_ul laptop">
-                    <li><a class="hvr-bounce-in" href="index.html">Home</a></li>
-                    <li><a class="hvr-bounce-in" href="about.html">About Us</a></li>
-                    <li class="dropdown">
-                      <a
-                        class="hvr-bounce-in dropdown-toggle"
-                        href="#"
-                        id="servicesDropdown"
-                        role="button"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                        >Services</a
-                      >
-                      <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
-                        <li><a class="dropdown-item" href="nfc.html">NFC Solutions</a></li>
-                        <li><a class="dropdown-item" href="nameboard.html">Name Board</a></li>
-                      </ul>
-                    </li>
-                    <li><a class="hvr-bounce-in" href="blog.html">Blog</a></li>
-                    <li><a class="hvr-bounce-in" href="contact.html">Contact Us</a></li>
-                  </ul>
-                  <ul class="menu_ul mobile">
-                    <li><a class="hvr-bounce-in" href="index.html">Home</a></li>
-                    <li><a class="hvr-bounce-in" href="about.html">About Us</a></li>
-                    <li class="dropdown">
-                      <a
-                        class="hvr-bounce-in dropdown-toggle"
-                        href="#"
-                        id="servicesDropdown"
-                        role="button"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                        >Services</a
-                      >
-                      <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
-                        <li><a class="dropdown-item" href="nfc.html">NFC Solutions</a></li>
-                        <li><a class="dropdown-item" href="nameboard.html">Name Board</a></li>
-                      </ul>
-                    </li>
-                    <li><a class="hvr-bounce-in" href="blog.html">Blog</a></li>
-                    <li><a class="hvr-bounce-in" href="contact.html">Contact Us</a></li>
-                  </ul>
-                </div>
-              </div>
-            </nav>
-          </div>
-        </div>
-      </header>
+      <div id="header-component"></div>
 
       <!-- Hero Section -->
       <section
@@ -219,7 +227,6 @@
               <h4>Phone</h4>
               <a href="tel:+97143234602">+971 4 323 4602</a>
               <a href="tel:+971581510921">+971 58 151 0921</a>
-              <a href="tel:+971526645173">+971 52 664 5173</a>
             </div>
             <div class="contact-details__card" data-aos="fade-up" data-aos-delay="300">
               <div class="contact-details__icon">
@@ -432,37 +439,7 @@
         </div>
       </section>
 
-      <footer>
-        <div class="container">
-          <ul class="footer_ul">
-            <li class="col-lg-3 col-sm-4">
-              <div class="social_media">
-                <ul>
-                  <li class="in hvr-grow">
-                    <a
-                      target="_blank"
-                      href="https://www.linkedin.com/company/tarah-advertising"
-                    ></a>
-                  </li>
-                  <li class="ig hvr-grow">
-                    <a target="_blank" href="https://www.instagram.com/tarah.ae/"></a>
-                  </li>
-                  <li class="fb hvr-grow">
-                    <a
-                      target="_blank"
-                      href="https://www.facebook.com/profile.php?id=61557939847806"
-                    ></a>
-                  </li>
-                </ul>
-              </div>
-            </li>
-            <li class="col-lg-6 col-sm-8">
-              <p>&copy; 2025 Tarah. All rights reserved.</p>
-            </li>
-            <li class="col-lg-3"></li>
-          </ul>
-        </div>
-      </footer>
+      <div id="footer-component"></div>
 
       <div class="whatsapp">
         <p>Let's talk about<br />your project!</p>

@@ -35,7 +35,7 @@ module.exports = merge(common, {
   },
   plugins: [
     new MiniCssExtractPlugin({
-      filename: 'assets/styles/[name].[contenthash].css',
+      filename: 'assets/styles/main.css',
       chunkFilename: '[id].css',
     }),
   ],

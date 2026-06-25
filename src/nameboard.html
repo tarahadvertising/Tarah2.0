@@ -27,84 +27,92 @@
     <meta property="og:url" content="https://www.tarah.ae/nameboard" />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#cf2037" />
+
+    <!-- Inline critical CSS for page loader -->
+    <style>
+      .loader_wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 11111;
+      }
+      .loader {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        height: 100px;
+        width: 0;
+        border-bottom: 3px solid #cf2037;
+        box-sizing: border-box;
+        animation: drawLine 4s linear infinite;
+      }
+      .loader:before {
+        content: '';
+        position: absolute;
+        left: calc(100% + 14px);
+        bottom: -6px;
+        width: 16px;
+        height: 100px;
+        border-radius: 20px 20px 50px 50px;
+        background-repeat: no-repeat;
+        background-image: linear-gradient(#cf2037 6px, transparent 0),
+          linear-gradient(45deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+          linear-gradient(315deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+          linear-gradient(to bottom, #fff 10%, #cf2037 10%, #cf2037 90%, #fff 90%);
+        background-size: 3px 3px, 8px 8px, 8px 8px, 16px 88px;
+        background-position: center bottom, left 88px, right 88px, left top;
+        transform: rotate(25deg);
+        animation: pencilRot 4s linear infinite;
+      }
+      @keyframes drawLine {
+        0%,
+        100% {
+          width: 0;
+        }
+        45%,
+        55% {
+          width: 200px;
+        }
+      }
+      @keyframes pencilRot {
+        0%,
+        45% {
+          bottom: -6px;
+          left: calc(100% + 14px);
+          transform: rotate(25deg);
+        }
+        55%,
+        100% {
+          bottom: -12px;
+          left: calc(100% + 16px);
+          transform: rotate(220deg);
+        }
+      }
+      .wrapper {
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+      body {
+        font-family: poppins, sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      * {
+        box-sizing: border-box;
+      }
+    </style>
   </head>
   <body>
     <div class="loader_wrapper" id="loader">
       <span class="loader"></span>
     </div>
     <div class="wrapper nfc-page nameboard-page" id="contents">
-      <header id="header">
-        <div class="container">
-          <a href="index.html" class="logo" id="logo"></a>
-          <div class="download_profile">
-            <a target="_blank" class="hvr-bounce-in" href="/public/tarah_profile.pdf">
-              <img src="/public/images/pdf_white.svg" alt="pdf icon" />
-              Download Profile
-            </a>
-          </div>
-          <div class="navigation">
-            <nav class="navbar navbar-expand-lg navbar-expand-md">
-              <div class="container-fluid">
-                <button
-                  class="navbar-toggler"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#navbarSupportedContent"
-                  aria-controls="navbarSupportedContent"
-                  aria-expanded="false"
-                  aria-label="Toggle navigation"
-                >
-                  <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                  <ul class="menu_ul laptop">
-                    <li><a class="hvr-bounce-in" href="index.html">Home</a></li>
-                    <li><a class="hvr-bounce-in" href="about.html">About Us</a></li>
-                    <li class="dropdown">
-                      <a
-                        class="hvr-bounce-in dropdown-toggle"
-                        href="#"
-                        id="servicesDropdown"
-                        role="button"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                        >Services</a
-                      >
-                      <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
-                        <li><a class="dropdown-item" href="nfc.html">NFC Solutions</a></li>
-                        <li><a class="dropdown-item" href="nameboard.html">Name Board</a></li>
-                      </ul>
-                    </li>
-                    <li><a class="hvr-bounce-in" href="blog.html">Blog</a></li>
-                    <li><a class="hvr-bounce-in" href="contact.html">Contact Us</a></li>
-                  </ul>
-                  <ul class="menu_ul mobile">
-                    <li><a class="hvr-bounce-in" href="index.html">Home</a></li>
-                    <li><a class="hvr-bounce-in" href="about.html">About Us</a></li>
-                    <li class="dropdown">
-                      <a
-                        class="hvr-bounce-in dropdown-toggle"
-                        href="#"
-                        id="servicesDropdown"
-                        role="button"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                        >Services</a
-                      >
-                      <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
-                        <li><a class="dropdown-item" href="nfc.html">NFC Solutions</a></li>
-                        <li><a class="dropdown-item" href="nameboard.html">Name Board</a></li>
-                      </ul>
-                    </li>
-                    <li><a class="hvr-bounce-in" href="blog.html">Blog</a></li>
-                    <li><a class="hvr-bounce-in" href="contact.html">Contact Us</a></li>
-                  </ul>
-                </div>
-              </div>
-            </nav>
-          </div>
-        </div>
-      </header>
+      <div id="header-component"></div>
       <!-- 1. Hero Banner Section -->
       <section
         class="nfc-hero nameboard-hero"
@@ -159,7 +167,6 @@
           </div>
         </div>
       </section>
-
       <!-- 3. Product Types Section -->
       <section class="nfc-products" id="nameboard-products">
         <div class="container">
@@ -172,7 +179,7 @@
               <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="100">
                 <div class="nfc-products__card__image">
                   <img
-                    src="/public/images/nfc/wooden.webp"
+                    src="/public/images/nameboard/img7.webp"
                     alt="Wayfinding System"
                     loading="lazy"
                   />
@@ -191,7 +198,11 @@
             <div class="col-lg-4 col-md-6">
               <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="200">
                 <div class="nfc-products__card__image">
-                  <img src="/public/images/nfc/nfc-2.webp" alt="LED Signboards" loading="lazy" />
+                  <img
+                    src="/public/images/nameboard/img8.webp"
+                    alt="LED Signboards"
+                    loading="lazy"
+                  />
                 </div>
                 <div class="nfc-products__card__content">
                   <h3>LED Signboards</h3>
@@ -206,7 +217,11 @@
             <div class="col-lg-4 col-md-6">
               <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="300">
                 <div class="nfc-products__card__image">
-                  <img src="/public/images/nfc/nfc-3.webp" alt="Metal Nameboards" loading="lazy" />
+                  <img
+                    src="/public/images/nameboard/img9.webp"
+                    alt="Metal Nameboards"
+                    loading="lazy"
+                  />
                 </div>
                 <div class="nfc-products__card__content">
                   <h3>Metal Nameboards</h3>
@@ -222,7 +237,11 @@
             <div class="col-lg-4 col-md-6">
               <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="100">
                 <div class="nfc-products__card__image">
-                  <img src="/public/images/nfc/nfc-4.webp" alt="3D Letter Boards" loading="lazy" />
+                  <img
+                    src="/public/images/nameboard/img10.webp"
+                    alt="3D Letter Boards"
+                    loading="lazy"
+                  />
                 </div>
                 <div class="nfc-products__card__content">
                   <h3>3D Letter Boards</h3>
@@ -239,7 +258,7 @@
               <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="200">
                 <div class="nfc-products__card__image">
                   <img
-                    src="/public/images/nfc/wooden.webp"
+                    src="/public/images/nameboard/img11.webp"
                     alt="Office Shop Boards"
                     loading="lazy"
                   />
@@ -258,7 +277,7 @@
               <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="300">
                 <div class="nfc-products__card__image">
                   <img
-                    src="/public/images/nfc/tag.webp"
+                    src="/public/images/nameboard/img12.webp"
                     alt="Custom Directional Signs"
                     loading="lazy"
                   />
@@ -280,114 +299,212 @@
       <!-- 4. Our Recent Projects Section -->
       <section class="recent-projects" id="recent-projects">
         <div class="container">
-          <div class="section-header" data-aos="fade-up">
-            <h2>Our Recent Projects</h2>
-            <p>
-              Explore our portfolio of custom nameboard and signage solutions delivered across Dubai
+          <div class="rp-header" data-aos="fade-up">
+            <span class="rp-header__label">Portfolio</span>
+            <h2 class="rp-header__title">Our Recent Projects</h2>
+            <p class="nfc-products__subtitle">
+              Delivering premium nameboard & signage solutions across Dubai — crafted with
+              precision, built to impress.
             </p>
           </div>
 
-          <div class="projects-grid" data-aos="fade-up" data-aos-delay="100">
-            <div class="project-card">
-              <div class="project-image">
+          <!-- Mosaic Gallery -->
+          <div class="rp-mosaic" data-aos="fade-up" data-aos-delay="100">
+            <!-- Row 1: hero + side stack -->
+            <div class="rp-mosaic__hero">
+              <div class="rp-card rp-card--lg">
                 <img
-                  src="/public/images/nfc/nfc.webp"
-                  alt="Corporate Office Nameboard"
+                  src="/public/images/nameboard/img1.webp"
+                  alt="Retail Shop Front Signage"
                   loading="lazy"
                 />
-                <div class="project-overlay">
-                  <span class="project-category">Office Signage</span>
+                <div class="rp-card__overlay">
+                  <span class="rp-card__tag">Retail Signage</span>
+                  <h3 class="rp-card__title">Retail Shop Front</h3>
+                  <p class="rp-card__location">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      />
+                      <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Mall of Emirates
+                  </p>
                 </div>
-              </div>
-              <div class="project-content">
-                <h3>Corporate Office Nameboard</h3>
-                <p>Premium acrylic nameboard with LED backlighting for modern office spaces</p>
-                <a href="#" class="project-link">View Details →</a>
               </div>
             </div>
-
-            <div class="project-card">
-              <div class="project-image">
-                <img src="/public/images/nfc/stand.webp" alt="Retail Shop Signage" loading="lazy" />
-                <div class="project-overlay">
-                  <span class="project-category">Retail</span>
-                </div>
-              </div>
-              <div class="project-content">
-                <h3>Retail Shop Front Signage</h3>
-                <p>Custom LED illuminated display for high-visibility retail branding</p>
-                <a href="#" class="project-link">View Details →</a>
-              </div>
-            </div>
-
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="/public/images/nfc/gold.webp"
-                  alt="Building Facade Signage"
-                  loading="lazy"
-                />
-                <div class="project-overlay">
-                  <span class="project-category">Building</span>
-                </div>
-              </div>
-              <div class="project-content">
-                <h3>Building Facade Signage</h3>
-                <p>Large-scale metal letter installation for commercial building exteriors</p>
-                <a href="#" class="project-link">View Details →</a>
-              </div>
-            </div>
-
-            <div class="project-card">
-              <div class="project-image">
-                <img
-                  src="/public/images/nfc/silver.webp"
-                  alt="Reception Area Signage"
-                  loading="lazy"
-                />
-                <div class="project-overlay">
-                  <span class="project-category">Reception</span>
-                </div>
-              </div>
-              <div class="project-content">
-                <h3>Reception Area Signage</h3>
-                <p>3D lettering with custom mounting for elegant reception areas</p>
-                <a href="#" class="project-link">View Details →</a>
-              </div>
-            </div>
-
-            <div class="project-card">
-              <div class="project-image">
-                <img src="/public/images/nfc/wooden.webp" alt="Wayfinding System" loading="lazy" />
-                <div class="project-overlay">
-                  <span class="project-category">Wayfinding</span>
-                </div>
-              </div>
-              <div class="project-content">
-                <h3>Complete Wayfinding System</h3>
-                <p>Directional signs and navigation system for office complexes</p>
-                <a href="#" class="project-link">View Details →</a>
-              </div>
-            </div>
-
-            <div class="project-card">
-              <div class="project-image">
-                <img src="/public/images/nfc/tag.webp" alt="Custom Logo Signage" loading="lazy" />
-                <div class="project-overlay">
-                  <span class="project-category">Logo</span>
-                </div>
-              </div>
-              <div class="project-content">
-                <h3>Custom Logo Signage</h3>
-                <p>Branded metal logo with integrated lighting solutions</p>
-                <a href="#" class="project-link">View Details →</a>
+            <div class="rp-card">
+              <img
+                src="/public/images/nameboard/img2.webp"
+                alt="Corporate Office Nameboard"
+                loading="lazy"
+              />
+              <div class="rp-card__overlay">
+                <span class="rp-card__tag">Office</span>
+                <h3 class="rp-card__title">Corporate Office</h3>
+                <p class="rp-card__location">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  Dubai Marina
+                </p>
               </div>
             </div>
           </div>
 
-          <div class="projects-cta" data-aos="fade-up" data-aos-delay="200">
-            <p>Need custom signage for your business?</p>
-            <a href="contact.html" class="cta-button">Get a Free Quote</a>
+          <!-- Row 2: three equal cards -->
+          <div class="rp-grid" data-aos="fade-up" data-aos-delay="200">
+            <div class="rp-card">
+              <img
+                src="/public/images/nameboard/img4.webp"
+                alt="Reception Area Signage"
+                loading="lazy"
+              />
+              <div class="rp-card__overlay">
+                <span class="rp-card__tag">Reception</span>
+                <h3 class="rp-card__title">Reception Area</h3>
+                <p class="rp-card__location">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  DIFC
+                </p>
+              </div>
+            </div>
+            <div class="rp-card">
+              <img
+                src="/public/images/nameboard/img5.webp"
+                alt="Wayfinding System"
+                loading="lazy"
+              />
+              <div class="rp-card__overlay">
+                <span class="rp-card__tag">Wayfinding</span>
+                <h3 class="rp-card__title">Wayfinding System</h3>
+                <p class="rp-card__location">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  Dubai Media City
+                </p>
+              </div>
+            </div>
+            <div class="rp-card">
+              <img
+                src="/public/images/nameboard/img6.webp"
+                alt="Custom Logo Signage"
+                loading="lazy"
+              />
+              <div class="rp-card__overlay">
+                <span class="rp-card__tag">Logo</span>
+                <h3 class="rp-card__title">Custom Logo Signage</h3>
+                <p class="rp-card__location">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  Jumeirah
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: two wide cards -->
+          <div class="rp-duo" data-aos="fade-up" data-aos-delay="300">
+            <div class="rp-card">
+              <img
+                src="/public/images/nameboard/img7.webp"
+                alt="LED Channel Letters"
+                loading="lazy"
+              />
+              <div class="rp-card__overlay">
+                <span class="rp-card__tag">LED</span>
+                <h3 class="rp-card__title">LED Channel Letters</h3>
+                <p class="rp-card__location">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  Sheikh Zayed Road
+                </p>
+              </div>
+            </div>
+            <div class="rp-card">
+              <img
+                src="/public/images/nameboard/img8.webp"
+                alt="Interior Directory Board"
+                loading="lazy"
+              />
+              <div class="rp-card__overlay">
+                <span class="rp-card__tag">Directory</span>
+                <h3 class="rp-card__title">Interior Directory Board</h3>
+                <p class="rp-card__location">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  Downtown Dubai
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA Banner -->
+          <div class="rp-cta" data-aos="fade-up" data-aos-delay="400">
+            <div class="rp-cta__inner">
+              <div class="rp-cta__text">
+                <h3>Ready to Transform Your Space?</h3>
+                <p>Let's create signage that elevates your brand presence.</p>
+              </div>
+              <div class="rp-cta__stats">
+                <div class="rp-cta__stat">
+                  <span class="rp-cta__stat-num">500+</span>
+                  <span class="rp-cta__stat-label">Projects</span>
+                </div>
+                <div class="rp-cta__stat">
+                  <span class="rp-cta__stat-num">15+</span>
+                  <span class="rp-cta__stat-label">Years</span>
+                </div>
+                <div class="rp-cta__stat">
+                  <span class="rp-cta__stat-num">98%</span>
+                  <span class="rp-cta__stat-label">Satisfaction</span>
+                </div>
+              </div>
+              <div class="rp-cta__actions">
+                <a href="contact.html" class="rp-cta__btn rp-cta__btn--primary">Get a Free Quote</a>
+                <a href="#nameboard-gallery" class="rp-cta__btn rp-cta__btn--outline"
+                  >View Gallery</a
+                >
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -664,7 +781,6 @@
           </div>
         </div>
       </section>
-
       <!-- 7. Pricing Section -->
       <section class="nfc-pricing">
         <div class="container">
