@@ -46,63 +46,64 @@ module.exports = {
     // Generates an HTML file from a template
     // Generates deprecation warning: https://github.com/jantimon/html-webpack-plugin/issues/1501
     new HtmlWebpackPlugin({
-      title: 'Tarah Advertising - Strategic Advertising & Branding in Dubai',
+      title: 'Tarah Advertising | Premier Digital Marketing & Branding Agency Dubai',
       favicon: paths.src + '/images/favicon.png',
       template: paths.src + '/template.html', // template file
       filename: 'index.html', // output file
     }),
 
     new HtmlWebpackPlugin({
-      title: 'NFC Solutions - Tarah Advertising',
+      title:
+        'NFC Solutions Dubai | Smart NFC Business Cards & Digital Marketing - Tarah Advertising',
       favicon: paths.src + '/images/favicon.png',
       template: paths.src + '/nfc.html', // template file
       filename: 'nfc.html', // output file
     }),
 
     new HtmlWebpackPlugin({
-      title: 'About Us - Tarah Advertising',
+      title: 'About Tarah Advertising | Leading Marketing Agency in Dubai',
       favicon: paths.src + '/images/favicon.png',
       template: paths.src + '/about.html', // template file
       filename: 'about.html', // output file
     }),
 
     new HtmlWebpackPlugin({
-      title: 'Contact Us - Tarah Advertising',
+      title: 'Contact Tarah Advertising | Get in Touch with Dubai Marketing Experts',
       favicon: paths.src + '/images/favicon.png',
       template: paths.src + '/contact.html', // template file
       filename: 'contact.html', // output file
     }),
 
     new HtmlWebpackPlugin({
-      title: 'Name Board Services - Tarah Advertising',
+      title: 'Name Board Services Dubai | Custom Signage & Branding Solutions - Tarah Advertising',
       favicon: paths.src + '/images/favicon.png',
       template: paths.src + '/nameboard.html', // template file
       filename: 'nameboard.html', // output file
     }),
 
     new HtmlWebpackPlugin({
-      title: 'Blog - Tarah Advertising',
+      title: 'Digital Marketing Blog Dubai | Expert Insights & Trends - Tarah Advertising',
       favicon: paths.src + '/images/favicon.png',
       template: paths.src + '/blog.html', // template file
       filename: 'blog.html', // output file
     }),
 
     new HtmlWebpackPlugin({
-      title: 'Web Design Services - Tarah Advertising',
+      title: 'Web Design Dubai | Professional Website Development Services - Tarah Advertising',
       favicon: paths.src + '/images/favicon.png',
       template: paths.src + '/web-design.html', // template file
       filename: 'web-design.html', // output file
     }),
 
     new HtmlWebpackPlugin({
-      title: 'Advertising Solutions - Tarah Advertising',
+      title: 'Advertising Solutions Dubai | Creative Marketing Campaigns - Tarah Advertising',
       favicon: paths.src + '/images/favicon.png',
       template: paths.src + '/advertising.html', // template file
       filename: 'advertising.html', // output file
     }),
 
     new HtmlWebpackPlugin({
-      title: 'Our Works - Tarah Advertising',
+      title: 'Our Portfolio | Marketing & Branding Projects Dubai - Tarah Advertising',
       favicon: paths.src + '/images/favicon.png',
       template: paths.src + '/works.html', // template file
       filename: 'works.html', // output file
