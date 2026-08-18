@@ -1,625 +1,469 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <title><%= htmlWebpackPlugin.options.title %></title>
-    <meta name="title" content="NFC Solutions - Smart Contactless Technology in Dubai" />
-    <meta
-      name="description"
-      content="Professional NFC technology solutions — smart business cards, NFC tags, bands, rings & bulk packages for businesses in Dubai."
-    />
-    <meta
-      name="keywords"
-      content="NFC Cards Dubai, NFC Business Cards, NFC Tags, NFC Solutions, Contactless Cards, Smart Cards Dubai"
-    />
-    <meta name="robots" content="index, follow" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="language" content="English" />
-    <meta name="author" content="Tarah Advertising" />
-    <meta property="og:title" content="NFC Solutions - Tarah Advertising" />
-    <meta
-      property="og:description"
-      content="Smart, contactless NFC technology for businesses & individuals. Cards, tags, bands, rings and more."
-    />
-    <meta property="og:image" content="http://tarah.ae/public/images/card.png" />
-    <meta property="og:url" content="https://www.tarah.ae/nfc" />
-    <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#cf2037" />
 
-    <!-- Inline critical CSS for page loader -->
-    <style>
-      .loader_wrapper {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.7);
-        z-index: 11111;
-      }
-      .loader {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        height: 100px;
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge" />
+  <title>
+    NFC Solutions - Smart Business Cards, Tags & NFC Technology | Tarah Advertising
+  </title>
+  <meta name="title" content="NFC Solutions - Smart Contactless Technology in Dubai" />
+  <meta name="description"
+    content="Professional NFC technology solutions — smart business cards, NFC tags, bands, rings & bulk packages for businesses in Dubai." />
+  <meta name="keywords"
+    content="NFC Cards Dubai, NFC Business Cards, NFC Tags, NFC Solutions, Contactless Cards, Smart Cards Dubai" />
+  <meta name="robots" content="index, follow" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="language" content="English" />
+  <meta name="author" content="Tarah Advertising" />
+  <meta property="og:title" content="NFC Solutions - Tarah Advertising" />
+  <meta property="og:description"
+    content="Smart, contactless NFC technology for businesses & individuals. Cards, tags, bands, rings and more." />
+  <meta property="og:image" content="http://tarah.ae/public/images/card.png" />
+  <meta property="og:url" content="https://www.tarah.ae/nfc" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#cf2037" />
+
+  <!-- Inline critical CSS for page loader -->
+  <style>
+    .loader_wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 11111;
+    }
+
+    .loader {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      height: 100px;
+      width: 0;
+      border-bottom: 3px solid #cf2037;
+      box-sizing: border-box;
+      animation: drawLine 4s linear infinite;
+    }
+
+    .loader:before {
+      content: '';
+      position: absolute;
+      left: calc(100% + 14px);
+      bottom: -6px;
+      width: 16px;
+      height: 100px;
+      border-radius: 20px 20px 50px 50px;
+      background-repeat: no-repeat;
+      background-image: linear-gradient(#cf2037 6px, transparent 0),
+        linear-gradient(45deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+        linear-gradient(315deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+        linear-gradient(to bottom, #fff 10%, #cf2037 10%, #cf2037 90%, #fff 90%);
+      background-size: 3px 3px, 8px 8px, 8px 8px, 16px 88px;
+      background-position: center bottom, left 88px, right 88px, left top;
+      transform: rotate(25deg);
+      animation: pencilRot 4s linear infinite;
+    }
+
+    @keyframes drawLine {
+
+      0%,
+      100% {
         width: 0;
-        border-bottom: 3px solid #cf2037;
-        box-sizing: border-box;
-        animation: drawLine 4s linear infinite;
       }
-      .loader:before {
-        content: '';
-        position: absolute;
-        left: calc(100% + 14px);
+
+      45%,
+      55% {
+        width: 200px;
+      }
+    }
+
+    @keyframes pencilRot {
+
+      0%,
+      45% {
         bottom: -6px;
-        width: 16px;
-        height: 100px;
-        border-radius: 20px 20px 50px 50px;
-        background-repeat: no-repeat;
-        background-image: linear-gradient(#cf2037 6px, transparent 0),
-          linear-gradient(45deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
-          linear-gradient(315deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
-          linear-gradient(to bottom, #fff 10%, #cf2037 10%, #cf2037 90%, #fff 90%);
-        background-size: 3px 3px, 8px 8px, 8px 8px, 16px 88px;
-        background-position: center bottom, left 88px, right 88px, left top;
+        left: calc(100% + 14px);
         transform: rotate(25deg);
-        animation: pencilRot 4s linear infinite;
       }
-      @keyframes drawLine {
-        0%,
-        100% {
-          width: 0;
-        }
-        45%,
-        55% {
-          width: 200px;
-        }
-      }
-      @keyframes pencilRot {
-        0%,
-        45% {
-          bottom: -6px;
-          left: calc(100% + 14px);
-          transform: rotate(25deg);
-        }
-        55%,
-        100% {
-          bottom: -12px;
-          left: calc(100% + 16px);
-          transform: rotate(220deg);
-        }
-      }
-      .wrapper {
-        opacity: 0;
-        transition: opacity 0.5s ease;
-      }
-      body {
-        font-family: poppins, sans-serif;
-        margin: 0;
-        padding: 0;
-        overflow-x: hidden;
-      }
-      * {
-        box-sizing: border-box;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="loader_wrapper" id="loader">
-      <span class="loader"></span>
-    </div>
-    <div class="wrapper nfc-page" id="contents">
-      <div id="header-component"></div>
-      <!-- Hero Section -->
-      <section class="nfc-hero" style="background-image: url('/public/images/nfc/banner.webp')">
-        <div class="nfc-hero__overlay"></div>
-        <div class="container">
-          <div class="nfc-hero__content" data-aos="fade-up">
-            <h1>NFC Solutions</h1>
-            <h2>Smart, Contactless & Innovative NFC Technology for Businesses & Individuals</h2>
-            <p>
-              Share your digital identity instantly with a single tap. Our NFC-enabled cards, tags,
-              and </br> accessories connect the physical world to your digital presence — no app needed.
-            </p>
-            <div class="nfc-hero__buttons">
-              <a href="#nfc-products" class="nfc-btn nfc-btn--primary">Explore Products</a>
-              <a
-                target="_blank"
-                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to order NFC products. Please share details."
-                class="nfc-btn nfc-btn--outline"
-                >Order Now</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- NFC Technology -->
-      <section class="what_we_do">
-        <div class="container">
-          <div class="service left" style="margin-top: 10px">
-            <div class="row">
-              <div class="col-lg-4">
-                <div class="service_img">
-                  <img
-                    data-aos="fade-right"
-                    src="/public/images/nfc/nfc.webp"
-                    alt="NFC Technology"
-                    loading="lazy"
-                    class="nfc-technology-img"
-                  />
-                  <!-- Mobile-only Order Now button -->
-                  <div class="service-img-btn-container d-lg-none" data-aos="fade-up" data-aos-delay="200">
-                    <a
-                      target="_blank"
-                      href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to learn more about your NFC technology solutions. Could you provide me with more details? Thank you!"
-                      class="nfc-btn nfc-btn--primary"
-                      >Order Now</a
-                    >
-                  </div>
-                </div>
-              </div>
-              <div class="col-lg-8">
-                <div class="service_text">
-                  <h1>NFC Technology Solutions</h1>
-                  <div class="content" data-aos="fade-left">
-                    <p>
-                      We specialize in NFC technology that enables instant, contactless interactions
-                      between physical cards and digital content. Our service includes creating and
-                      programming NFC cards that allow users to share information, access links, and
-                      trigger actions with a simple tap.
-                    </p>
-                    <ul class="service_points">
-                      <li>
-                        <p><span>Digital Sharing :</span> Contacts, links, portfolios</p>
-                      </li>
-                      <li>
-                        <p><span>Smart Business Cards :</span> For professionals</p>
-                      </li>
-                      <li>
-                        <p><span>Automation :</span> For events, payments & marketing</p>
-                      </li>
-                      <li>
-                        <p><span>Custom Branding :</span> On every NFC product</p>
-                      </li>
-                    </ul>
-                  </div>
-                  <div class="service-btn-container" data-aos="fade-up" data-aos-delay="200">
-                    <a
-                      target="_blank"
-                      href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to learn more about your NFC technology solutions. Could you provide me with more details? Thank you!"
-                      class="nfc-btn nfc-btn--primary"
-                      >Order Now</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-       
-      <!-- How NFC Works -->
-      <section class="nfc-how" id="nfc-how">
-        <div class="container">
-          <h2 data-aos="fade-up">How NFC Works</h2>
-          <div class="nfc-how__steps">
-            <div class="nfc-how__step" data-aos="fade-up" data-aos-delay="100">
-              <div class="nfc-how__step-number">1</div>
-              <div class="nfc-how__step-icon">
-                <img src="/public/images/nfc/step1.webp" alt="Tap NFC" loading="lazy" />
-              </div>
-              <h4>Tap NFC Device</h4>
-              <p>Hold your smartphone near the NFC card or tag</p>
-            </div>
-            <div class="nfc-how__step-arrow" data-aos="fade-up" data-aos-delay="150">
-              <span>&#10140;</span>
-            </div>
-            <div class="nfc-how__step" data-aos="fade-up" data-aos-delay="200">
-              <div class="nfc-how__step-number">2</div>
-              <div class="nfc-how__step-icon">
-                <img src="/public/images/nfc/step2.webp" alt="Data Transfer" loading="lazy" />
-              </div>
-              <h4>Data Is Transmitted</h4>
-              <p>NFC chips enable instantaneous information transfer</p>
-            </div>
-            <div class="nfc-how__step-arrow" data-aos="fade-up" data-aos-delay="250">
-              <span>&#10140;</span>
-            </div>
-            <div class="nfc-how__step" data-aos="fade-up" data-aos-delay="300">
-              <div class="nfc-how__step-number">3</div>
-              <div class="nfc-how__step-icon">
-                <img src="/public/images/nfc/step3.webp" alt="Action Triggered" loading="lazy" />
-              </div>
-              <h4>Action Is Triggered</h4>
-              <p>Opens link, saves contact, triggers payment & more</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- NFC Cards -->
-       
-      <section class="nfc-products" id="nfc-products">
-        <div class="container">
-          <h2 data-aos="fade-up">NFC Cards</h2>
-          <p class="nfc-products__subtitle" data-aos="fade-up" data-aos-delay="100">
-            Choose from our exclusive collection of NFC-enabled business cards designed for modern
-            networking
-          </p>
-          <div class="nfc-products__grid">
-            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="100">
-              <div class="nfc-products__card-img">
-                <img src="/public/images/nfc/pvc.webp" alt="PVC NFC Card" loading="lazy" />
-              </div>
-              <h4>PVC NFC Card</h4>
-              <p class="nfc-products__card-desc">
-                Durable and cost-effective option with high-quality printing. Perfect for everyday
-                business networking.
-              </p>
-            </div>
-            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="200">
-              <div class="nfc-products__card-img">
-                <img
-                  src="/public/images/nfc/silver.webp"
-                  alt="Metallic Silver NFC Card"
-                  loading="lazy"
-                />
-              </div>
-              <h4>Metallic Silver NFC Card</h4>
-              <p class="nfc-products__card-desc">
-                Elegant silver finish with premium feel. Ideal for executives and luxury brands.
-              </p>
-            </div>
-            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="300">
-              <div class="nfc-products__card-img">
-                <img
-                  src="/public/images/nfc/gold.webp"
-                  alt="Metallic Gold NFC Card"
-                  loading="lazy"
-                />
-              </div>
-              <h4>Metallic Gold NFC Card</h4>
-              <p class="nfc-products__card-desc">
-                Luxurious gold-plated finish for premium branding. Makes a lasting impression.
-              </p>
-            </div>
-            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="400">
-              <div class="nfc-products__card-img">
-                <img src="/public/images/nfc/wooden.webp" alt="Wooden NFC Card" loading="lazy" />
-              </div>
-              <h4>Wooden NFC Card</h4>
-              <p class="nfc-products__card-desc">
-                Eco-friendly option with natural wood finish. Perfect for sustainable brands and
-                unique networking.
-              </p>
-            </div>
-          </div>
-          <div class="nfc-products__order" data-aos="fade-up">
-            <a
-              target="_blank"
-              href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to order NFC Cards. Please share details."
-              class="nfc-btn nfc-btn--primary"
-              >Order Now</a
-            >
-          </div>
-        </div>
-      </section>
-      <!-- PVC Stand -->
-      <section class="what_we_do" id="nfc-about">
-        <div class="container">
-          <div class="service right" style="margin-top: 10px">
-            <div class="row">
-              <div class="col-lg-8">
-                <div class="service_text">
-                  <h1>PVC NFC Stand</h1>
-                  <div class="content" data-aos="fade-left">
-                    <p>
-                      A sleek, durable PVC stand embedded with NFC technology - perfect for
-                      reception desks, retail counters, and events. Customers simply tap to access
-                      your digital profile, menu, catalog, or contact details.
-                    </p>
-                     <ul class="service_points">
-                      <li>
-                        <p><span>Durable Design :</span> High-quality PVC material</p>
-                      </li>
-                      <li>
-                        <p><span>Easy to Use :</span> Simply place on surface and tap</p>
-                      </li>
-                      <li>
-                        <p><span>Universal Access :</span> Works with all NFC devices</p>
-                      </li>
-                      <li>
-                        <p><span>Custom Branding :</span> Your logo & design</p>
-                      </li>
-                    </ul>
-                  </div>
-                  <div class="service-btn-container" data-aos="fade-up" data-aos-delay="200">
-                    <a
-                      target="_blank"
-                      href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to order a PVC NFC Stand."
-                      class="nfc-btn nfc-btn--primary"
-                      >Order Now</a
-                    >
-                  </div>
-                </div>
 
-              </div>
-              <div class="col-lg-4">
-                <div class="service_img">
-                  <img
-                    data-aos="fade-right"
-                    src="/public/images/nfc/stand.webp"
-                    alt="PVC Stand"
-                    loading="lazy"
-                    class="pvc-stand-img"
-                  />
-                  <!-- Mobile-only Order Now button -->
-                  <div class="service-img-btn-container d-lg-none" data-aos="fade-up" data-aos-delay="200">
-                    <a
-                      target="_blank"
-                      href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to order a PVC NFC Stand."
-                      class="nfc-btn nfc-btn--primary"
-                      >Order Now</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Other NFC Items -->
-      <section class="nfc-others" id="nfc-others">
-        <div class="container">
-          <h2 data-aos="fade-up">Other NFC Items</h2>
-          <div class="nfc-products__grid nfc-products__grid--6col">
-            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="100">
-              <div class="nfc-products__card-img">
-                <img src="/public/images/nfc/band.webp" alt="NFC Band" loading="lazy" />
-              </div>
-              <h4>NFC Band</h4>
-            </div>
-            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="150">
-              <div class="nfc-products__card-img">
-                <img src="/public/images/nfc/ring.webp" alt="NFC Ring" loading="lazy" />
-              </div>
-              <h4>NFC Ring</h4>
-            </div>
-            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="200">
-              <div class="nfc-products__card-img">
-                <img src="/public/images/nfc/tag.webp" alt="NFC Tag" loading="lazy" />
-              </div>
-              <h4>NFC Tag</h4>
-            </div>
-            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="250">
-              <div class="nfc-products__card-img">
-                <img src="/public/images/nfc/chip.webp" alt="NFC Chip" loading="lazy" />
-              </div>
-              <h4>NFC Chip</h4>
-            </div>
-            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="300">
-              <div class="nfc-products__card-img">
-                <img src="/public/images/nfc/sticker.webp" alt="NFC Sticker" loading="lazy" />
-              </div>
-              <h4>NFC Sticker</h4>
-            </div>
-            <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="350">
-              <div class="nfc-products__card-img">
-                <img src="/public/images/nfc/keychain.webp" alt="NFC Keychain" loading="lazy" />
-              </div>
-              <h4>NFC Keychain</h4>
-            </div>
-          </div>
-          <div class="nfc-products__order" data-aos="fade-up">
-            <a
-              target="_blank"
+      55%,
+      100% {
+        bottom: -12px;
+        left: calc(100% + 16px);
+        transform: rotate(220deg);
+      }
+    }
+
+    .wrapper {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    body {
+      font-family: poppins, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="loader_wrapper" id="loader">
+    <span class="loader"></span>
+  </div>
+  <div class="wrapper nfc-page" id="contents">
+    <div id="header-component"></div>
+    <!-- Hero Section -->
+    <section class="nfc-hero" style="background-image: url('/public/images/nfc/banner.webp')">
+      <div class="nfc-hero__overlay"></div>
+      <div class="container">
+        <div class="nfc-hero__content" data-aos="fade-up">
+          <h1>NFC Solutions</h1>
+          <h2>Smart, Contactless & Innovative NFC Technology for Businesses & Individuals</h2>
+          <p>
+            Share your digital identity instantly with a single tap. Our NFC-enabled cards, tags,
+            and </br> accessories connect the physical world to your digital presence — no app needed.
+          </p>
+          <div class="nfc-hero__buttons">
+            <a href="#nfc-products" class="nfc-btn nfc-btn--primary">Explore Products</a>
+            <a target="_blank"
               href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to order NFC products. Please share details."
-              class="nfc-btn nfc-btn--primary"
-              >Order Now</a
-            >
+              class="nfc-btn nfc-btn--outline">Order Now</a>
           </div>
         </div>
-      </section>
-      <!-- Plans & Pricing -->
-      <section class="nfc-packages" id="nfc-packages">
-        <div class="container">
-          <h2 data-aos="fade-up">Plans & Pricing</h2>
-          <p class="nfc-packages__subtitle" data-aos="fade-up" data-aos-delay="100">
-           Create unique NFC packages for teams, occasions, and business requirements.
-          </p>
-          <div class="nfc-packages__grid">
-            <div class="nfc-packages__item" data-aos="fade-up" data-aos-delay="100">
-              <h4>Basic</h4>
-              <div class="nfc-price">150 AED</div>
-              <ul>
-                <li>1 NFC card</li>
-                <li>Custom card design</li>
-                <li>NFC programming included</li>
-                <li>Digital NFC profile</li>
-                <li>1-year support</li>
-              </ul>
-              <a
-                target="_blank"
-                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'm interested in the Basic NFC package."
-                class="nfc-btn nfc-btn--outline nfc-btn--full"
-                >Order Now</a
-              >
-            </div>
-            <div
-              class="nfc-packages__item nfc-packages__item--featured"
-              data-aos="fade-up"
-              data-aos-delay="200"
-            >
-              <span class="nfc-badge">Most popular</span>
-              <h4>Standard</h4>
-              <div class="nfc-price">450 AED</div>
-              <ul>
-                <li>4 NFC cards + 1 PVC stand</li>
-                <li>Custom card designs</li>
-                <li>NFC programming included</li>
-                <li>Digital NFC profiles</li>
-                <li>1-year support</li>
-              </ul>
-              <a
-                target="_blank"
-                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'm interested in the Standard NFC package."
-                class="nfc-btn nfc-btn--primary nfc-btn--full"
-                >Order Now</a
-              >
-            </div>
-            <div class="nfc-packages__item" data-aos="fade-up" data-aos-delay="300">
-              <h4>Premium</h4>
-              <div class="nfc-price">800 AED</div>
-              <ul>
-                <li>10 NFC cards + 2 PVC stands</li>
-                <li>Custom card designs</li>
-                <li>NFC programming included</li>
-                <li>Digital NFC profiles</li>
-                <li>1-year support</li>
-              </ul>
-              <a
-                target="_blank"
-                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'm interested in the Premium NFC package."
-                class="nfc-btn nfc-btn--outline nfc-btn--full"
-                >Order Now</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- CTA Section -->
-      <section class="nfc-cta">
-        <div class="container">
-          <div class="nfc-cta__content" data-aos="fade-up">
-            <h2>Ready to Go Contactless?</h2>
-            <p>Let's talk about how NFC technology can improve your business interactions</p>
-            <div class="nfc-cta__buttons">
-              <a
-                target="_blank"
-                href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'm interested in NFC solutions. Can you provide more information?"
-                class="nfc-btn nfc-btn--white"
-                >WhatsApp Us</a
-              >
-              <a href="mailto:info@tarah.ae" class="nfc-btn nfc-btn--outline-white">Email Us</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        <div class="container">
-          <ul class="footer_ul">
-            <li class="col-lg-3 col-sm-4">
-              <div class="social_media">
-                <ul>
-                  <li class="in hvr-grow">
-                    <a
-                      target="_blank"
-                      href="https://www.linkedin.com/company/tarah-advertising"
-                    ></a>
-                  </li>
-                  <li class="ig hvr-grow">
-                    <a target="_blank" href="https://www.instagram.com/tarah.ae/"></a>
-                  </li>
-                  <li class="fb hvr-grow">
-                    <a
-                      target="_blank"
-                      href="https://www.facebook.com/profile.php?id=61557939847806"
-                    ></a>
-                  </li>
-                </ul>
+      </div>
+    </section>
+    <!-- NFC Technology -->
+    <section class="what_we_do">
+      <div class="container">
+        <div class="service left" style="margin-top: 10px">
+          <div class="row">
+            <div class="col-lg-4">
+              <div class="service_img">
+                <img data-aos="fade-right" src="/public/images/nfc/nfc.webp" alt="NFC Technology" loading="lazy"
+                  class="nfc-technology-img" />
+                <!-- Mobile-only Order Now button -->
+                <div class="service-img-btn-container d-lg-none" data-aos="fade-up" data-aos-delay="200">
+                  <a target="_blank"
+                    href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to learn more about your NFC technology solutions. Could you provide me with more details? Thank you!"
+                    class="nfc-btn nfc-btn--primary">Order Now</a>
+                </div>
               </div>
-            </li>
-            <li class="col-lg-6 col-sm-8">
-              <p>© 2025 Tarah. All rights reserved.</p>
-            </li>
-            <li class="col-lg-3"></li>
-          </ul>
+            </div>
+            <div class="col-lg-8">
+              <div class="service_text">
+                <h1>NFC Technology Solutions</h1>
+                <div class="content" data-aos="fade-left">
+                  <p>
+                    We specialize in NFC technology that enables instant, contactless interactions
+                    between physical cards and digital content. Our service includes creating and
+                    programming NFC cards that allow users to share information, access links, and
+                    trigger actions with a simple tap.
+                  </p>
+                  <ul class="service_points">
+                    <li>
+                      <p><span>Digital Sharing :</span> Contacts, links, portfolios</p>
+                    </li>
+                    <li>
+                      <p><span>Smart Business Cards :</span> For professionals</p>
+                    </li>
+                    <li>
+                      <p><span>Automation :</span> For events, payments & marketing</p>
+                    </li>
+                    <li>
+                      <p><span>Custom Branding :</span> On every NFC product</p>
+                    </li>
+                  </ul>
+                </div>
+                <div class="service-btn-container" data-aos="fade-up" data-aos-delay="200">
+                  <a target="_blank"
+                    href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to learn more about your NFC technology solutions. Could you provide me with more details? Thank you!"
+                    class="nfc-btn nfc-btn--primary">Order Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </footer>
-      <div class="whatsapp">
-        <p>Let's talk about<br />your project!</p>
-        <a
-          target="_blank"
-          href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to learn more about your NFC solutions. Could you please provide me with more details? Thank you!"
-          id="whatsapp-main"
-        >
-        </a>
-        <div class="mobile-actions" id="mobileActions">
-          <a href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to learn more about your NFC solutions. Could you please provide me with more details? Thank you!" 
-             target="_blank" 
-             class="action-btn whatsapp-btn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Chat on WhatsApp
-          </a>
-          <a href="tel:+971581510921" 
-             class="action-btn call-btn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Call Now
-          </a>
+      </div>
+    </section>
+
+    <!-- How NFC Works -->
+    <section class="nfc-how" id="nfc-how">
+      <div class="container">
+        <h2 data-aos="fade-up">How NFC Works</h2>
+        <div class="nfc-how__steps">
+          <div class="nfc-how__step" data-aos="fade-up" data-aos-delay="100">
+            <div class="nfc-how__step-number">1</div>
+            <div class="nfc-how__step-icon">
+              <img src="/public/images/nfc/step1.webp" alt="Tap NFC" loading="lazy" />
+            </div>
+            <h4>Tap NFC Device</h4>
+            <p>Hold your smartphone near the NFC card or tag</p>
+          </div>
+          <div class="nfc-how__step-arrow" data-aos="fade-up" data-aos-delay="150">
+            <span>&#10140;</span>
+          </div>
+          <div class="nfc-how__step" data-aos="fade-up" data-aos-delay="200">
+            <div class="nfc-how__step-number">2</div>
+            <div class="nfc-how__step-icon">
+              <img src="/public/images/nfc/step2.webp" alt="Data Transfer" loading="lazy" />
+            </div>
+            <h4>Data Is Transmitted</h4>
+            <p>NFC chips enable instantaneous information transfer</p>
+          </div>
+          <div class="nfc-how__step-arrow" data-aos="fade-up" data-aos-delay="250">
+            <span>&#10140;</span>
+          </div>
+          <div class="nfc-how__step" data-aos="fade-up" data-aos-delay="300">
+            <div class="nfc-how__step-number">3</div>
+            <div class="nfc-how__step-icon">
+              <img src="/public/images/nfc/step3.webp" alt="Action Triggered" loading="lazy" />
+            </div>
+            <h4>Action Is Triggered</h4>
+            <p>Opens link, saves contact, triggers payment & more</p>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
+    <!-- NFC Cards -->
 
-<!-- Mobile Contact Button -->
-<button class="mobile-contact-btn" id="mobileContactBtn">
-  Contact Us
-</button>
-
-<!-- Mobile Contact Popup -->
-<div class="mobile-contact-popup" id="mobileContactPopup">
-  <div class="popup-header">
-    <h3>Contact Us</h3>
-    <button class="close-btn" id="closeContactPopup">&times;</button>
-  </div>
-  <div class="popup-content">
-    <a href="tel:+971581510921" class="contact-option call-option">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-      <div class="option-text">
-        <div class="option-title">Call Now</div>
-        <div class="option-desc">+971581510921</div>
+    <section class="nfc-products" id="nfc-products">
+      <div class="container">
+        <h2 data-aos="fade-up">NFC Cards</h2>
+        <p class="nfc-products__subtitle" data-aos="fade-up" data-aos-delay="100">
+          Choose from our exclusive collection of NFC-enabled business cards designed for modern
+          networking
+        </p>
+        <div class="nfc-products__grid">
+          <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="100">
+            <div class="nfc-products__card-img">
+              <img src="/public/images/nfc/pvc.webp" alt="PVC NFC Card" loading="lazy" />
+            </div>
+            <h4>PVC NFC Card</h4>
+            <p class="nfc-products__card-desc">
+              Durable and cost-effective option with high-quality printing. Perfect for everyday
+              business networking.
+            </p>
+          </div>
+          <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="200">
+            <div class="nfc-products__card-img">
+              <img src="/public/images/nfc/silver.webp" alt="Metallic Silver NFC Card" loading="lazy" />
+            </div>
+            <h4>Metallic Silver NFC Card</h4>
+            <p class="nfc-products__card-desc">
+              Elegant silver finish with premium feel. Ideal for executives and luxury brands.
+            </p>
+          </div>
+          <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="300">
+            <div class="nfc-products__card-img">
+              <img src="/public/images/nfc/gold.webp" alt="Metallic Gold NFC Card" loading="lazy" />
+            </div>
+            <h4>Metallic Gold NFC Card</h4>
+            <p class="nfc-products__card-desc">
+              Luxurious gold-plated finish for premium branding. Makes a lasting impression.
+            </p>
+          </div>
+          <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="400">
+            <div class="nfc-products__card-img">
+              <img src="/public/images/nfc/wooden.webp" alt="Wooden NFC Card" loading="lazy" />
+            </div>
+            <h4>Wooden NFC Card</h4>
+            <p class="nfc-products__card-desc">
+              Eco-friendly option with natural wood finish. Perfect for sustainable brands and
+              unique networking.
+            </p>
+          </div>
+        </div>
+        <div class="nfc-products__order" data-aos="fade-up">
+          <a target="_blank"
+            href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to order NFC Cards. Please share details."
+            class="nfc-btn nfc-btn--primary">Order Now</a>
+        </div>
       </div>
-      <div class="option-arrow">→</div>
-    </a>
-    <a href="https://wa.me/971581510921?text=Hi, I'd like to learn more about your NFC solutions. Could you please provide me with more details? Thank you!" 
-       class="contact-option whatsapp-option" target="_blank">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div class="option-text">
-        <div class="option-title">WhatsApp Chat</div>
-        <div class="option-desc">Start a conversation</div>
+    </section>
+    <!-- PVC Stand -->
+    <section class="what_we_do" id="nfc-about">
+      <div class="container">
+        <div class="service right" style="margin-top: 10px">
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="service_text">
+                <h1>PVC NFC Stand</h1>
+                <div class="content" data-aos="fade-left">
+                  <p>
+                    A sleek, durable PVC stand embedded with NFC technology - perfect for
+                    reception desks, retail counters, and events. Customers simply tap to access
+                    your digital profile, menu, catalog, or contact details.
+                  </p>
+                  <ul class="service_points">
+                    <li>
+                      <p><span>Durable Design :</span> High-quality PVC material</p>
+                    </li>
+                    <li>
+                      <p><span>Easy to Use :</span> Simply place on surface and tap</p>
+                    </li>
+                    <li>
+                      <p><span>Universal Access :</span> Works with all NFC devices</p>
+                    </li>
+                    <li>
+                      <p><span>Custom Branding :</span> Your logo & design</p>
+                    </li>
+                  </ul>
+                </div>
+                <div class="service-btn-container" data-aos="fade-up" data-aos-delay="200">
+                  <a target="_blank"
+                    href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to order a PVC NFC Stand."
+                    class="nfc-btn nfc-btn--primary">Order Now</a>
+                </div>
+              </div>
+
+            </div>
+            <div class="col-lg-4">
+              <div class="service_img">
+                <img data-aos="fade-right" src="/public/images/nfc/stand.webp" alt="PVC Stand" loading="lazy"
+                  class="pvc-stand-img" />
+                <!-- Mobile-only Order Now button -->
+                <div class="service-img-btn-container d-lg-none" data-aos="fade-up" data-aos-delay="200">
+                  <a target="_blank"
+                    href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to order a PVC NFC Stand."
+                    class="nfc-btn nfc-btn--primary">Order Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="option-arrow">→</div>
-    </a>
+    </section>
+    <!-- Other NFC Items -->
+    <section class="nfc-others" id="nfc-others">
+      <div class="container">
+        <h2 data-aos="fade-up">Other NFC Items</h2>
+        <div class="nfc-products__grid nfc-products__grid--6col">
+          <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="100">
+            <div class="nfc-products__card-img">
+              <img src="/public/images/nfc/band.webp" alt="NFC Band" loading="lazy" />
+            </div>
+            <h4>NFC Band</h4>
+          </div>
+          <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="150">
+            <div class="nfc-products__card-img">
+              <img src="/public/images/nfc/ring.webp" alt="NFC Ring" loading="lazy" />
+            </div>
+            <h4>NFC Ring</h4>
+          </div>
+          <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="200">
+            <div class="nfc-products__card-img">
+              <img src="/public/images/nfc/tag.webp" alt="NFC Tag" loading="lazy" />
+            </div>
+            <h4>NFC Tag</h4>
+          </div>
+          <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="250">
+            <div class="nfc-products__card-img">
+              <img src="/public/images/nfc/chip.webp" alt="NFC Chip" loading="lazy" />
+            </div>
+            <h4>NFC Chip</h4>
+          </div>
+          <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="300">
+            <div class="nfc-products__card-img">
+              <img src="/public/images/nfc/sticker.webp" alt="NFC Sticker" loading="lazy" />
+            </div>
+            <h4>NFC Sticker</h4>
+          </div>
+          <div class="nfc-products__card" data-aos="fade-up" data-aos-delay="350">
+            <div class="nfc-products__card-img">
+              <img src="/public/images/nfc/keychain.webp" alt="NFC Keychain" loading="lazy" />
+            </div>
+            <h4>NFC Keychain</h4>
+          </div>
+        </div>
+        <div class="nfc-products__order" data-aos="fade-up">
+          <a target="_blank"
+            href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to order NFC products. Please share details."
+            class="nfc-btn nfc-btn--primary">Order Now</a>
+        </div>
+      </div>
+    </section>
+    <!-- Plans & Pricing -->
+    <section class="nfc-packages" id="nfc-packages">
+      <div class="container">
+        <h2 data-aos="fade-up">Plans & Pricing</h2>
+        <p class="nfc-packages__subtitle" data-aos="fade-up" data-aos-delay="100">
+          Create unique NFC packages for teams, occasions, and business requirements.
+        </p>
+        <div class="nfc-packages__grid">
+          <div class="nfc-packages__item" data-aos="fade-up" data-aos-delay="100">
+            <h4>Basic</h4>
+            <div class="nfc-price">150 AED</div>
+            <ul>
+              <li>1 NFC card</li>
+              <li>Custom card design</li>
+              <li>NFC programming included</li>
+              <li>Digital NFC profile</li>
+              <li>1-year support</li>
+            </ul>
+            <a target="_blank"
+              href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'm interested in the Basic NFC package."
+              class="nfc-btn nfc-btn--outline nfc-btn--full">Order Now</a>
+          </div>
+          <div class="nfc-packages__item nfc-packages__item--featured" data-aos="fade-up" data-aos-delay="200">
+            <span class="nfc-badge">Most popular</span>
+            <h4>Standard</h4>
+            <div class="nfc-price">450 AED</div>
+            <ul>
+              <li>4 NFC cards + 1 PVC stand</li>
+              <li>Custom card designs</li>
+              <li>NFC programming included</li>
+              <li>Digital NFC profiles</li>
+              <li>1-year support</li>
+            </ul>
+            <a target="_blank"
+              href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'm interested in the Standard NFC package."
+              class="nfc-btn nfc-btn--primary nfc-btn--full">Order Now</a>
+          </div>
+          <div class="nfc-packages__item" data-aos="fade-up" data-aos-delay="300">
+            <h4>Premium</h4>
+            <div class="nfc-price">800 AED</div>
+            <ul>
+              <li>10 NFC cards + 2 PVC stands</li>
+              <li>Custom card designs</li>
+              <li>NFC programming included</li>
+              <li>Digital NFC profiles</li>
+              <li>1-year support</li>
+            </ul>
+            <a target="_blank"
+              href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'm interested in the Premium NFC package."
+              class="nfc-btn nfc-btn--outline nfc-btn--full">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="nfc-cta">
+      <div class="container">
+        <div class="nfc-cta__content" data-aos="fade-up">
+          <h2>Ready to Go Contactless?</h2>
+          <p>Let's talk about how NFC technology can improve your business interactions</p>
+          <div class="nfc-cta__buttons">
+            <a target="_blank"
+              href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'm interested in NFC solutions. Can you provide more information?"
+              class="nfc-btn nfc-btn--white">WhatsApp Us</a>
+            <a href="mailto:info@tarah.ae" class="nfc-btn nfc-btn--outline-white">Email Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer-component"></div>
   </div>
-</div>
+</body>
 
-<!-- Mobile Contact Overlay -->
-<div class="mobile-contact-overlay" id="mobileContactOverlay"></div>
-
-<!-- Mobile Sticky Buttons -->
-<div class="mobile-sticky-buttons">
-  <a href="tel:+971581510921" class="mobile-call-btn">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    Call Now
-  </a>
-  <a href="https://wa.me/971581510921" class="mobile-whatsapp-btn" target="_blank">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    WhatsApp Now
-  </a>
-</div>
-  </body>
 </html>

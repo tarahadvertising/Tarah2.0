@@ -2093,8 +2093,18 @@ div.loader_wrapper {
   left: 0;
   height: 100vh;
   width: 100%;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   z-index: 11111;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  pointer-events: auto;
+
+  &.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 
   .loader {
     @include absolute(50%, 50%, auto, auto);
@@ -5422,6 +5432,165 @@ div.loader_wrapper {
     padding: 40px 0;
   }
 }
+
+// =============================================
+// WHY CHOOSE SECTION (.nfc-why)
+// Used across Branding, Printing, Office Essentials,
+// Gifts & Promotions, Digital Marketing, etc.
+// =============================================
+.nfc-why {
+  padding: 80px 0;
+  background: #fbfbfb;
+  position: relative;
+  float: left;
+  width: 100%;
+  clear: both;
+
+  @include media(tablet) {
+    padding: 60px 0;
+  }
+
+  @include media(mobile) {
+    padding: 45px 0;
+  }
+
+  > .container {
+    > h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: $heading_grey;
+      text-align: center;
+      margin-bottom: 45px;
+      position: relative;
+
+      @include media(tablet) {
+        font-size: 26px;
+        margin-bottom: 35px;
+      }
+
+      @include media(mobile) {
+        font-size: 22px;
+        margin-bottom: 28px;
+        line-height: 1.35;
+      }
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 100%;
+    float: left;
+
+    @include media(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @include media(mobile) {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  &__card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 35px 28px;
+    text-align: left;
+    border: 1px solid #eee;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 35px rgba(207, 32, 55, 0.12);
+      border-color: rgba($tarah_red, 0.3);
+
+      .nfc-why__icon {
+        background: $tarah_red;
+        transform: scale(1.08);
+
+        svg {
+          stroke: #ffffff;
+          path, circle, polyline, line, rect {
+            stroke: #ffffff;
+          }
+        }
+      }
+    }
+
+    @include media(mobile) {
+      padding: 26px 20px;
+    }
+
+    h4 {
+      font-size: 20px;
+      font-weight: 700;
+      color: $heading_grey;
+      margin-bottom: 14px;
+      line-height: 1.3;
+
+      @include media(mobile) {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: $paragraph_grey;
+      margin: 0;
+
+      @include media(mobile) {
+        font-size: 14px;
+      }
+    }
+  }
+
+  &__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    background: rgba($tarah_red, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    transition: all 0.35s ease;
+    flex-shrink: 0;
+
+    svg {
+      width: 32px;
+      height: 32px;
+      stroke: $tarah_red;
+      transition: all 0.3s ease;
+
+      path, circle, polyline, line, rect {
+        stroke: $tarah_red;
+        transition: stroke 0.3s ease;
+      }
+    }
+
+    @include media(mobile) {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 18px;
+
+      svg {
+        width: 26px;
+        height: 26px;
+      }
+    }
+  }
+}
+
 // =============================================
 // NAME BOARD PAGE SPECIFIC STYLES
 // =============================================
@@ -6485,50 +6654,51 @@ body.blog-page .blog-hero .nfc-hero__overlay {
 }
 
 .dropdown-menu {
-  min-width: 200px;
-  padding: 8px 0;
-  margin: 2px 0 0;
+  min-width: 220px;
+  padding: 10px 0;
+  margin-top: 18px !important;
   font-size: 14px;
-  color: $paragraph_grey;
+  color: #fff;
   text-align: left;
   list-style: none;
-  background-color: #fff;
+  background-color: $tarah_red;
   background-clip: padding-box;
-  border: 1px solid #eee;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 8px;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
   animation: fadeInDown 0.3s ease;
 
   .dropdown-item {
     display: block;
     width: 100%;
-    padding: 8px 16px;
+    padding: 9px 20px;
     clear: both;
-    font-weight: 400;
-    color: $paragraph_grey;
+    font-weight: 500;
+    color: #ffffff;
     text-align: inherit;
     text-decoration: none;
     white-space: nowrap;
     background-color: transparent;
     border: 0;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
 
     &:hover,
     &:focus {
-      color: $tarah_red;
-      background-color: rgba(207, 32, 55, 0.08);
+      color: #ffffff;
+      background-color: rgba(0, 0, 0, 0.18);
+      padding-left: 24px;
       text-decoration: none;
     }
 
     &.active,
     &:active {
-      color: #fff;
+      color: #ffffff;
       text-decoration: none;
-      background-color: $tarah_red;
+      background-color: rgba(0, 0, 0, 0.28);
     }
 
     &:disabled {
-      color: #adb5bd;
+      color: rgba(255, 255, 255, 0.5);
       pointer-events: none;
       background-color: transparent;
     }
@@ -6540,18 +6710,26 @@ body.blog-page .blog-hero .nfc-hero__overlay {
     .dropdown-menu {
       position: static;
       width: 100%;
-      margin: 0;
-      border: none;
-      border-radius: 0;
+      margin: 10px 0 0 !important;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
       box-shadow: none;
-      background-color: #f9f9f9;
+      background-color: darken($tarah_red, 4%);
 
       .dropdown-item {
+        color: #ffffff;
         padding: 12px 20px;
-        border-bottom: 1px solid #eee;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
         &:last-child {
           border-bottom: none;
+        }
+
+        &:hover,
+        &:focus {
+          color: #ffffff;
+          background-color: rgba(0, 0, 0, 0.18);
+          padding-left: 20px;
         }
       }
     }

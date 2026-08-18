@@ -88,7 +88,10 @@ function hidePageLoader() {
   const loader = document.getElementById('loader')
   const contents = document.getElementById('contents')
   if (loader) {
-    loader.style.display = 'none'
+    loader.classList.add('is-hidden')
+    setTimeout(function () {
+      loader.style.display = 'none'
+    }, 450)
   }
   if (contents) {
     contents.style.opacity = '1'

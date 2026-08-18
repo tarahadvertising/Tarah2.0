@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <title><%= htmlWebpackPlugin.options.title %></title>
+    <title>About Tarah Advertising | Leading Marketing Agency in Dubai</title>
     <meta name="title" content="About Us - Tarah Advertising in Dubai" />
     <meta
       name="description"
-      content="Learn about Tarah Advertising - a Dubai-based creative agency specialising in branding, web design, print and NFC solutions. Meet our team and discover our story."
+      content="Learn about Tarah Advertising - a Dubai-based creative agency specialising in branding, web design, print and NFC solutions. Discover our story."
     />
     <meta
       name="keywords"
-      content="About Tarah Advertising, Branding Agency Dubai, Creative Team Dubai, Advertising Agency Dubai"
+      content="About Tarah Advertising, Branding Agency Dubai, Creative Agency Dubai, Advertising Agency Dubai"
     />
     <meta name="robots" content="index, follow" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
@@ -21,7 +21,7 @@
     <meta property="og:title" content="About Us - Tarah Advertising" />
     <meta
       property="og:description"
-      content="We are a creative advertising agency in Dubai. Discover our story, our team, and what drives us."
+      content="We are a creative advertising agency in Dubai. Discover our story and what drives us."
     />
     <meta property="og:image" content="http://tarah.ae/public/images/logo_red.png" />
     <meta property="og:url" content="https://www.tarah.ae/about" />
@@ -36,8 +36,16 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.7);
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
         z-index: 11111;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+      }
+      .loader_wrapper.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
       }
       .loader {
         position: absolute;
@@ -93,8 +101,7 @@
         }
       }
       .wrapper {
-        opacity: 0;
-        transition: opacity 0.5s ease;
+        opacity: 1;
       }
       body {
         font-family: poppins, sans-serif;
@@ -183,136 +190,6 @@
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Our Team Section -->
-      <section class="nfc-products about-team" id="about-team">
-        <div class="container">
-          <h2 data-aos="fade-up">Meet Our Team</h2>
-          <p class="nfc-products__subtitle" data-aos="fade-up" data-aos-delay="100">
-            The creative minds behind every successful campaign — a talented team dedicated to
-            bringing your brand vision to life.
-          </p>
-          <div class="nfc-products__grid about-team__grid">
-            <div
-              class="nfc-products__card about-team__card"
-              data-aos="fade-up"
-              data-aos-delay="100"
-            >
-              <div class="nfc-products__card-img about-team__card-img">
-                <img
-                  src="/public/images/team/member-1.webp"
-                  alt="Creative Director"
-                  loading="lazy"
-                  onerror="this.src='/public/images/logo_red.png'"
-                />
-              </div>
-              <h4>Rafeeq</h4>
-              <span class="about-team__role">Web & Graphic Designer</span>
-              <p class="nfc-products__card-desc about-team__desc">
-                Leads creative vision and brand strategy, turning ideas into impactful design.
-              </p>
-            </div>
-            <div
-              class="nfc-products__card about-team__card"
-              data-aos="fade-up"
-              data-aos-delay="200"
-            >
-              <div class="nfc-products__card-img about-team__card-img">
-                <img
-                  src="/public/images/team/member-2.webp"
-                  alt="Operation Manager"
-                  loading="lazy"
-                  onerror="this.src='/public/images/logo_red.png'"
-                />
-              </div>
-              <h4>Suneer</h4>
-              <span class="about-team__role">Operation Manager</span>
-              <p class="nfc-products__card-desc about-team__desc">
-                Ensures smooth day-to-day operations and client satisfaction.
-              </p>
-            </div>
-            <div
-              class="nfc-products__card about-team__card"
-              data-aos="fade-up"
-              data-aos-delay="300"
-            >
-              <div class="nfc-products__card-img about-team__card-img">
-                <img
-                  src="/public/images/team/member-3.webp"
-                  alt="Accountant"
-                  loading="lazy"
-                  onerror="this.src='/public/images/logo_red.png'"
-                />
-              </div>
-              <h4>Nizam</h4>
-              <span class="about-team__role">Accountant</span>
-              <p class="nfc-products__card-desc about-team__desc">
-                Manages financial operations and ensures smooth business transactions.
-              </p>
-            </div>
-            <div
-              class="nfc-products__card about-team__card"
-              data-aos="fade-up"
-              data-aos-delay="400"
-            >
-              <div class="nfc-products__card-img about-team__card-img">
-                <img
-                  src="/public/images/team/member-4.webp"
-                  alt="Account Manager"
-                  loading="lazy"
-                  onerror="this.src='/public/images/logo_red.png'"
-                />
-              </div>
-              <h4>Suhail</h4>
-              <span class="about-team__role">Graphic Designer</span>
-              <p class="nfc-products__card-desc about-team__desc">
-                Creates stunning visual designs that bring your brand to life.
-              </p>
-            </div>
-            <div>
-              <div
-              class="nfc-products__card about-team__card"
-              data-aos="fade-up"
-              data-aos-delay="400"
-            >
-              <div class="nfc-products__card-img about-team__card-img">
-                <img
-                  src="/public/images/team/member-4.webp"
-                  alt="Account Manager"
-                  loading="lazy"
-                  onerror="this.src='/public/images/logo_red.png'"
-                />
-              </div>
-              <h4>Aminath Shaharban</h4>
-              <span class="about-team__role">Digital Marketing Executive</span>
-              <p class="nfc-products__card-desc about-team__desc">
-                Drives marketing strategies and builds strong client relationships.
-              </p>
-              </div>
-            </div>
-            <div>
-              <div
-              class="nfc-products__card about-team__card"
-              data-aos="fade-up"
-              data-aos-delay="400"
-            >
-              <div class="nfc-products__card-img about-team__card-img">
-                <img
-                  src="/public/images/team/member-4.webp"
-                  alt="Account Manager"
-                  loading="lazy"
-                  onerror="this.src='/public/images/logo_red.png'"
-                />
-              </div>
-              <h4>Farhana</h4>
-              <span class="about-team__role">Web Developer</span>
-              <p class="nfc-products__card-desc about-team__desc">
-                Builds and maintains our websites and web applications.
-              </p>
             </div>
           </div>
         </div>
@@ -410,166 +287,6 @@
       </section>
 
       <div id="footer-component"></div>
-
-      <div class="whatsapp">
-        <p>Let's talk about<br />your project!</p>
-        <a
-          target="_blank"
-          href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to know more about Tarah Advertising."
-          id="whatsapp-main"
-        >
-        </a>
-        <div class="mobile-actions" id="mobileActions">
-          <a
-            href="//api.whatsapp.com/send?phone=+971581510921&text=Hi, I'd like to know more about Tarah Advertising."
-            target="_blank"
-            class="action-btn whatsapp-btn"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              style="margin-right: 8px"
-            >
-              <path
-                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            Chat on WhatsApp
-          </a>
-          <a href="tel:+971581510921" class="action-btn call-btn">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              style="margin-right: 8px"
-            >
-              <path
-                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            Call Now
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mobile Contact Button -->
-    <button class="mobile-contact-btn" id="mobileContactBtn">Contact Us</button>
-
-    <!-- Mobile Contact Popup -->
-    <div class="mobile-contact-popup" id="mobileContactPopup">
-      <div class="popup-header">
-        <h3>Contact Us</h3>
-        <button class="close-btn" id="closeContactPopup">&times;</button>
-      </div>
-      <div class="popup-content">
-        <a href="tel:+971581510921" class="contact-option call-option">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            style="margin-right: 8px"
-          >
-            <path
-              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <div class="option-text">
-            <div class="option-title">Call Now</div>
-            <div class="option-desc">+971581510921</div>
-          </div>
-          <div class="option-arrow">→</div>
-        </a>
-        <a
-          href="https://wa.me/971581510921?text=Hi, I'd like to know more about Tarah Advertising."
-          class="contact-option whatsapp-option"
-          target="_blank"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            style="margin-right: 8px"
-          >
-            <path
-              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <div class="option-text">
-            <div class="option-title">WhatsApp Chat</div>
-            <div class="option-desc">Start a conversation</div>
-          </div>
-          <div class="option-arrow">→</div>
-        </a>
-      </div>
-    </div>
-
-    <!-- Mobile Contact Overlay -->
-    <div class="mobile-contact-overlay" id="mobileContactOverlay"></div>
-
-    <!-- Mobile Sticky Buttons -->
-    <div class="mobile-sticky-buttons">
-      <a href="tel:+971581510921" class="mobile-call-btn">
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        Call Now
-      </a>
-      <a href="https://wa.me/971581510921" class="mobile-whatsapp-btn" target="_blank">
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        WhatsApp Now
-      </a>
     </div>
   </body>
 </html>

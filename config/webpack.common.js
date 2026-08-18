@@ -109,6 +109,41 @@ module.exports = {
       filename: 'works.html', // output file
     }),
 
+    new HtmlWebpackPlugin({
+      title: 'Logo & Branding Dubai | Creative Brand Identity Design - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/branding.html', // template file
+      filename: 'branding.html', // output file
+    }),
+
+    new HtmlWebpackPlugin({
+      title: 'Digital Marketing Dubai | SEO, Social Media & Performance Ads - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/digital-marketing.html', // template file
+      filename: 'digital-marketing.html', // output file
+    }),
+
+    new HtmlWebpackPlugin({
+      title: 'Digital & Offset Printing Dubai | High-Quality Commercial Print - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/printing.html', // template file
+      filename: 'printing.html', // output file
+    }),
+
+    new HtmlWebpackPlugin({
+      title: 'Office Essentials & Corporate Stationery Dubai - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/office-essentials.html', // template file
+      filename: 'office-essentials.html', // output file
+    }),
+
+    new HtmlWebpackPlugin({
+      title: 'Corporate Gifts & Promotional Items Dubai - Tarah Advertising',
+      favicon: paths.src + '/images/favicon.png',
+      template: paths.src + '/gifts-promotions.html', // template file
+      filename: 'gifts-promotions.html', // output file
+    }),
+
     new webpack.ProvidePlugin({
       $: 'jquery',
       jQuery: 'jquery',

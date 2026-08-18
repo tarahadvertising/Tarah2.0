@@ -1,937 +1,760 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <title>Tarah Advertising</title>
-    <meta
-      name="title"
-      content="advertising agency in dubai, specialized in both digital & print media."
-    />
-    <meta
-      name="description"
-      content="Leading advertising agency in Dubai offering innovative solutions to elevate your brand. Contact us for marketing strategies and creative campaigns."
-    />
-    <meta
-      name="keywords"
-      content="Advertising Agency in Dubai, Marketing Agency in Dubai, Advertisement in Dubai, Website Design in Dubai"
-    />
-    <meta name="robots" content="index, follow" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="language" content="English" />
-    <meta name="author" content="Tarah Advertising" />
-    <meta property="og:title" content="Tarah Advertising" />
-    <meta
-      property="og:description"
-      content="Leading advertising agency in Dubai offering innovative solutions to elevate your brand. Contact us for marketing strategies and creative campaigns."
-    />
-    <meta property="og:image" content="http://tarah.ae/public/images/card.png" />
-    <meta property="og:url" content="https://www.tarah.ae" />
-    <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#cf2037" />
 
-    <!-- CSS is handled by webpack in development mode -->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge" />
+  <title>Tarah Advertising | Premier Digital Marketing & Branding Agency</title>
+  <meta name="title" content="advertising agency in dubai, specialized in both digital & print media." />
+  <meta name="description"
+    content="Leading advertising agency in Dubai offering innovative solutions to elevate your brand. Contact us for marketing strategies and creative campaigns." />
+  <meta name="keywords"
+    content="Advertising Agency in Dubai, Marketing Agency in Dubai, Advertisement in Dubai, Website Design in Dubai" />
+  <meta name="robots" content="index, follow" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="language" content="English" />
+  <meta name="author" content="Tarah Advertising" />
+  <meta property="og:title" content="Tarah Advertising" />
+  <meta property="og:description"
+    content="Leading advertising agency in Dubai offering innovative solutions to elevate your brand. Contact us for marketing strategies and creative campaigns." />
+  <meta property="og:image" content="http://tarah.ae/public/images/card.png" />
+  <meta property="og:url" content="https://www.tarah.ae" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#cf2037" />
 
-    <!-- Optimize Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+  <!-- CSS is handled by webpack in development mode -->
 
-    <!-- Inline critical CSS -->
-    <style>
-      /* Critical CSS for above-the-fold content */
-      .loader_wrapper {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.7);
-        z-index: 11111;
-      }
-      .loader {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        height: 100px;
+  <!-- Optimize Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Inline critical CSS -->
+  <style>
+    /* Critical CSS for above-the-fold content */
+    .loader_wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 11111;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .loader_wrapper.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      height: 100px;
+      width: 0;
+      border-bottom: 3px solid #cf2037;
+      box-sizing: border-box;
+      animation: drawLine 4s linear infinite;
+    }
+
+    .loader:before {
+      content: '';
+      position: absolute;
+      left: calc(100% + 14px);
+      bottom: -6px;
+      width: 16px;
+      height: 100px;
+      border-radius: 20px 20px 50px 50px;
+      background-repeat: no-repeat;
+      background-image: linear-gradient(#cf2037 6px, transparent 0),
+        linear-gradient(45deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+        linear-gradient(315deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
+        linear-gradient(to bottom, #fff 10%, #cf2037 10%, #cf2037 90%, #fff 90%);
+      background-size: 3px 3px, 8px 8px, 8px 8px, 16px 88px;
+      background-position: center bottom, left 88px, right 88px, left top;
+      transform: rotate(25deg);
+      animation: pencilRot 4s linear infinite;
+    }
+
+    @keyframes drawLine {
+
+      0%,
+      100% {
         width: 0;
-        border-bottom: 3px solid #cf2037;
-        box-sizing: border-box;
-        animation: drawLine 4s linear infinite;
       }
-      .loader:before {
-        content: '';
-        position: absolute;
-        left: calc(100% + 14px);
+
+      45%,
+      55% {
+        width: 200px;
+      }
+    }
+
+    @keyframes pencilRot {
+
+      0%,
+      45% {
         bottom: -6px;
-        width: 16px;
-        height: 100px;
-        border-radius: 20px 20px 50px 50px;
-        background-repeat: no-repeat;
-        background-image: linear-gradient(#cf2037 6px, transparent 0),
-          linear-gradient(45deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
-          linear-gradient(315deg, rgba(0, 0, 0, 0.02) 49%, #fff 51%),
-          linear-gradient(to bottom, #fff 10%, #cf2037 10%, #cf2037 90%, #fff 90%);
-        background-size: 3px 3px, 8px 8px, 8px 8px, 16px 88px;
-        background-position: center bottom, left 88px, right 88px, left top;
+        left: calc(100% + 14px);
         transform: rotate(25deg);
-        animation: pencilRot 4s linear infinite;
       }
-      @keyframes drawLine {
-        0%,
-        100% {
-          width: 0;
-        }
-        45%,
-        55% {
-          width: 200px;
-        }
-      }
-      @keyframes pencilRot {
-        0%,
-        45% {
-          bottom: -6px;
-          left: calc(100% + 14px);
-          transform: rotate(25deg);
-        }
-        55%,
-        100% {
-          bottom: -12px;
-          left: calc(100% + 16px);
-          transform: rotate(220deg);
-        }
-      }
-      .wrapper {
-        opacity: 0;
-        transition: opacity 0.5s ease;
-      }
-      body {
-        font-family: poppins, sans-serif;
-        margin: 0;
-        padding: 0;
-        overflow-x: hidden;
-      }
-      * {
-        box-sizing: border-box;
-      }
-    </style>
-    <!-- Google Tag Manager -->
-    <script>
-      ;(function (w, d, s, l, i) {
-        w[l] = w[l] || []
-        w[l].push({
-          'gtm.start': new Date().getTime(),
-          event: 'gtm.js',
-        })
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : ''
-        j.async = true
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
-        f.parentNode.insertBefore(j, f)
-      })(window, document, 'script', 'dataLayer', 'GTM-WXBBSSQQ')
-    </script>
-    <!-- End Google Tag Manager -->
-  </head>
 
-  <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-WXBBSSQQ"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    <div class="loader_wrapper" id="loader">
-      <span class="loader"></span>
-    </div>
-    <div class="wrapper" id="contents">
-      <div id="header-component"></div>
-      <section class="hero-slider">
-        <div class="swiper-container">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <div
-                class="slide-inner slide-bg-image"
-                data-background="/public/images/banner/main.webp"
-                style="background-position: bottom"
-              >
-                <div class="container">
-                  <div data-swiper-parallax="300" class="slide-title">
-                    <h2>We built design</h2>
-                    <h3>that built your business</h3>
-                  </div>
-                  <div data-swiper-parallax="400" class="slide-text">
-                    <p>
-                      Custom Design<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Brand Elevation<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Strategic Advertising
-                    </p>
-                  </div>
+      55%,
+      100% {
+        bottom: -12px;
+        left: calc(100% + 16px);
+        transform: rotate(220deg);
+      }
+    }
+
+    .wrapper {
+      opacity: 1;
+    }
+
+    body {
+      font-family: poppins, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+  </style>
+  <!-- Google Tag Manager -->
+  <script>
+    ; (function (w, d, s, l, i) {
+      w[l] = w[l] || []
+      w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js',
+      })
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : ''
+      j.async = true
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
+      f.parentNode.insertBefore(j, f)
+    })(window, document, 'script', 'dataLayer', 'GTM-WXBBSSQQ')
+  </script>
+  <!-- End Google Tag Manager -->
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WXBBSSQQ" height="0" width="0"
+      style="display: none; visibility: hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <div class="loader_wrapper" id="loader">
+    <span class="loader"></span>
+  </div>
+  <div class="wrapper" id="contents">
+    <div id="header-component"></div>
+    <section class="hero-slider">
+      <div class="swiper-container">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="slide-inner slide-bg-image" data-background="/public/images/banner/main.webp"
+              style="background-position: bottom">
+              <div class="container">
+                <div data-swiper-parallax="300" class="slide-title">
+                  <h2>We built design</h2>
+                  <h3>that built your business</h3>
                 </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div
-                class="slide-inner slide-bg-image"
-                data-background="/public/images/banner/branding.webp"
-              >
-                <div class="container">
-                  <div data-swiper-parallax="300" class="slide-title">
-                    <h2>Elevating brands</h2>
-                    <h3>with the right strategy</h3>
-                  </div>
-                  <div data-swiper-parallax="400" class="slide-text">
-                    <p>
-                      Brand Identity<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Brand Strategy<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Visual Identity
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div
-                class="slide-inner slide-bg-image"
-                data-background="/public/images/banner/webdesign.webp"
-              >
-                <div class="container">
-                  <div data-swiper-parallax="300" class="slide-title">
-                    <h2>Web Design</h2>
-                    <h3>that powers your business</h3>
-                  </div>
-                  <div data-swiper-parallax="400" class="slide-text">
-                    <p>
-                      Custom Websites<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Responsive Design<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Digital Solutions
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div
-                class="slide-inner slide-bg-image"
-                data-background="/public/images/banner/advertising.webp"
-              >
-                <div class="container">
-                  <div data-swiper-parallax="300" class="slide-title">
-                    <h2>Advertising</h2>
-                    <h3>that delivers results</h3>
-                  </div>
-                  <div data-swiper-parallax="400" class="slide-text">
-                    <p>
-                      Targeted Campaigns<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Boosting Results<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Efficient Advertising
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div
-                class="slide-inner slide-bg-image"
-                data-background="/public/images/banner/social_media.webp"
-                style="background-position: right center"
-              >
-                <div class="container">
-                  <div data-swiper-parallax="300" class="slide-title">
-                    <h2>Social Media</h2>
-                    <h3>innovation for your brand</h3>
-                  </div>
-                  <div data-swiper-parallax="400" class="slide-text">
-                    <p>
-                      Content Creation<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Audience Growth<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Engagement Boost
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div
-                class="slide-inner slide-bg-image"
-                data-background="/public/images/banner/printing.webp"
-                style="background-position: right center"
-              >
-                <div class="container">
-                  <div data-swiper-parallax="300" class="slide-title">
-                    <h2>Digital & Offset</h2>
-                    <h3>printing solutions</h3>
-                  </div>
-                  <div data-swiper-parallax="400" class="slide-text">
-                    <p>
-                      Custom Printing<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Superior Color Printing<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Large Scale Printing
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div
-                class="slide-inner slide-bg-image"
-                data-background="/public/images/banner/corporate_gifts.webp"
-                style="background-position: right center"
-              >
-                <div class="container">
-                  <div data-swiper-parallax="300" class="slide-title">
-                    <h2>Promotional Gifts</h2>
-                    <h3>that drive brand impact</h3>
-                  </div>
-                  <div data-swiper-parallax="400" class="slide-text">
-                    <p>
-                      Branded Merchandise<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Client Gifts<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Event Giveaways
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div
-                class="slide-inner slide-bg-image"
-                data-background="/public/images/nfc/banner.webp"
-                style="background-position: right center"
-              >
-                <div class="container">
-                  <div data-swiper-parallax="300" class="slide-title">
-                    <h2>NFC Solutions</h2>
-                    <h3>for modern businesses</h3>
-                  </div>
-                  <div data-swiper-parallax="400" class="slide-text">
-                    <p>
-                      Custom Printing<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Superior Color Printing<span
-                        ><img src="/public/images/bg_red.svg" alt="bg icon" /></span
-                      >Large Scale Printing
-                    </p>
-                  </div>
+                <div data-swiper-parallax="400" class="slide-text">
+                  <p>
+                    Custom Design<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Brand
+                    Elevation<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Strategic Advertising
+                  </p>
                 </div>
               </div>
             </div>
           </div>
-          <div class="swiper-pagination"></div>
-          <div class="swiper-button-next"></div>
-          <div class="swiper-button-prev"></div>
+          <div class="swiper-slide">
+            <div class="slide-inner slide-bg-image" data-background="/public/images/banner/branding.webp">
+              <div class="container">
+                <div data-swiper-parallax="300" class="slide-title">
+                  <h2>Elevating brands</h2>
+                  <h3>with the right strategy</h3>
+                </div>
+                <div data-swiper-parallax="400" class="slide-text">
+                  <p>
+                    Brand Identity<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Brand
+                    Strategy<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Visual Identity
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="slide-inner slide-bg-image" data-background="/public/images/banner/webdesign.webp">
+              <div class="container">
+                <div data-swiper-parallax="300" class="slide-title">
+                  <h2>Web Design</h2>
+                  <h3>that powers your business</h3>
+                </div>
+                <div data-swiper-parallax="400" class="slide-text">
+                  <p>
+                    Custom Websites<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Responsive
+                    Design<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Digital Solutions
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="slide-inner slide-bg-image" data-background="/public/images/banner/advertising.webp">
+              <div class="container">
+                <div data-swiper-parallax="300" class="slide-title">
+                  <h2>Advertising</h2>
+                  <h3>that delivers results</h3>
+                </div>
+                <div data-swiper-parallax="400" class="slide-text">
+                  <p>
+                    Targeted Campaigns<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Boosting
+                    Results<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Efficient Advertising
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="slide-inner slide-bg-image" data-background="/public/images/banner/social_media.webp"
+              style="background-position: right center">
+              <div class="container">
+                <div data-swiper-parallax="300" class="slide-title">
+                  <h2>Social Media</h2>
+                  <h3>innovation for your brand</h3>
+                </div>
+                <div data-swiper-parallax="400" class="slide-text">
+                  <p>
+                    Content Creation<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Audience
+                    Growth<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Engagement Boost
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="slide-inner slide-bg-image" data-background="/public/images/banner/printing.webp"
+              style="background-position: right center">
+              <div class="container">
+                <div data-swiper-parallax="300" class="slide-title">
+                  <h2>Digital & Offset</h2>
+                  <h3>printing solutions</h3>
+                </div>
+                <div data-swiper-parallax="400" class="slide-text">
+                  <p>
+                    Custom Printing<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Superior Color
+                    Printing<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Large Scale Printing
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="slide-inner slide-bg-image" data-background="/public/images/banner/corporate_gifts.webp"
+              style="background-position: right center">
+              <div class="container">
+                <div data-swiper-parallax="300" class="slide-title">
+                  <h2>Promotional Gifts</h2>
+                  <h3>that drive brand impact</h3>
+                </div>
+                <div data-swiper-parallax="400" class="slide-text">
+                  <p>
+                    Branded Merchandise<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Client
+                    Gifts<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Event Giveaways
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="slide-inner slide-bg-image" data-background="/public/images/nfc/banner.webp"
+              style="background-position: right center">
+              <div class="container">
+                <div data-swiper-parallax="300" class="slide-title">
+                  <h2>NFC Solutions</h2>
+                  <h3>for modern businesses</h3>
+                </div>
+                <div data-swiper-parallax="400" class="slide-text">
+                  <p>
+                    Custom Printing<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Superior Color
+                    Printing<span><img src="/public/images/bg_red.svg" alt="bg icon" /></span>Large Scale Printing
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
-      <section class="who_we_are" id="whoweare">
-        <div class="container">
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </section>
+    <section class="who_we_are" id="whoweare">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-9">
+            <div class="whoweare_text">
+              <h1 class="heading">Who We Are</h1>
+              <p>
+                We’re <span>Tarah Advertising</span>, a Dubai-based creative agency specializing
+                in brand identity development and impactful design solutions across digital and
+                print media. We create strong and memorable brand identities along with services
+                including logo design, website design, social media creatives, advertising
+                materials, signage, print solutions, business cards, NFC-enabled cards, all
+                tailored to help your brand stand out in a competitive market. From concept to
+                execution, we work closely with clients to ensure every detail reflects their
+                vision, while also offering on-demand and on-site design support for added
+                convenience and fast delivery. At Tarah Advertising, we combine creativity and
+                strategy to build brands that leave a lasting impression.
+              </p>
+              <div class="menu_wrapper">
+                <a href="tel:+971581510921" id="call">
+                  <img src="/public/images/reciever.svg" alt="call icon" />
+                </a>
+                <a href="//api.whatsapp.com/send?phone=971581510921&text=Hi, I’d like to learn more about your advertising services. Could you please provide me with more details? Thank you!"
+                  target="_blank" id="whatsapp">
+                  <img src="/public/images/whatsapp-white.svg" alt="whatsapp icon" />
+                </a>
+                <a href="/public/tarah_profile.pdf" target="_blank" id="downloadProfile">
+                  <img src="/public/images/download.svg" alt="download icon" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 hide_on_mobile">
+            <div class="who_we_are_logo">
+              <img src="/public/images/logo_red.png" alt="logo" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="seperater">
+      <div class="container">
+        <div class="bg_div"></div>
+      </div>
+    </section>
+    <section class="what_we_do" id="whatwedo">
+      <div class="container">
+        <h1 class="heading">What We Do</h1>
+        <div class="service left" style="margin-top: 10px">
           <div class="row">
-            <div class="col-lg-9">
-              <div class="whoweare_text">
-                <h1 class="heading">Who We Are</h1>
+            <div class="col-lg-4">
+              <div class="service_img">
+                <img data-aos="fade-left" src="/public/images/web.webp" alt="Website Design" loading="lazy" />
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="service_text">
+                <h1>Web Designing</h1>
+                <div class="content" data-aos="fade-left">
+                  <p>
+                    At Tarah Advertising, we create SEO-friendly, responsive websites that enhance
+                    your online presence, build trust, and deliver a smooth user experience across
+                    all devices.
+                  </p>
+                  <ul class="service_items">
+                    <li>
+                      <p>Custom Design</p>
+                    </li>
+                    <li>
+                      <p>Responsive Layout</p>
+                    </li>
+                    <li>
+                      <p>Website Types</p>
+                    </li>
+                    <li>
+                      <p>Web Hosting</p>
+                    </li>
+                    <li>
+                      <p>Business Email</p>
+                    </li>
+                  </ul>
+                  <a href="web-design.html" class="hvr-bounce-in service-btn">Explore Web Designing</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service right">
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="service_text">
+                <h1>Logo & Branding</h1>
+                <div class="content" data-aos="fade-left">
+                  <p>
+                    At Tarah Advertising, we believe branding is more than a logo—it is the
+                    identity of your business. As a leading branding agency in Dubai, we create
+                    strong, memorable brands through strategy, design, and consistency that help
+                    your business stand out and connect with the right audience.
+                  </p>
+                  <ul class="service_items">
+                    <li>
+                      <p>Brand Strategy Development</p>
+                    </li>
+                    <li>
+                      <p>Logo Design</p>
+                    </li>
+
+                    <li>
+                      <p>Visual Identity</p>
+                    </li>
+                    <li>
+                      <p>Brand Guidelines</p>
+                    </li>
+                  </ul>
+                  <a href="branding.html" class="hvr-bounce-in service-btn">Explore Branding</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="service_img">
+                <img data-aos="fade-left" src="/public/images/logo.webp" alt="Branding" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service left">
+          <div class="row">
+            <div class="col-lg-4">
+              <div class="service_img">
+                <img data-aos="fade-left" src="/public/images/digital.webp" alt="Digital Marketing" loading="lazy" />
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="service_text">
+                <h1>Digital Marketing</h1>
+                <div class="content" data-aos="fade-left">
+                  <p>
+                    At Tarah Advertising, we deliver creative social media solutions that help
+                    your brand stand out, engage audiences, and build a strong digital presence
+                    through impactful content and strategy.
+                  </p>
+                  <ul class="service_items">
+                    <li>
+                      <p>Audience Growth</p>
+                    </li>
+                    <li>
+                      <p>Content Creation</p>
+                    </li>
+                    <li>
+                      <p>Creative Campaigns</p>
+                    </li>
+                    <li>
+                      <p>Interactive Promotions</p>
+                    </li>
+                  </ul>
+                  <a href="digital-marketing.html" class="hvr-bounce-in service-btn">Explore Digital Marketing</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service right">
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="service_text">
+                <h1>Advertising</h1>
+                <div class="content" data-aos="fade-left">
+                  <p>
+                    At Tarah Advertising, we provide high-quality indoor and outdoor graphic
+                    solutions with a strong focus on customer service, creativity, and precision.
+                    Our customizable designs help your brand stand out with bold, professional,
+                    and eye-catching visuals across all spaces.
+                  </p>
+                  <ul class="service_items">
+                    <li>
+                      <p>Nameboard</p>
+                    </li>
+                    <li>
+                      <p>Signage</p>
+                    </li>
+                    <li>
+                      <p>Wall Graphics</p>
+                    </li>
+                    <li>
+                      <p>Glass Frosting & Stickers</p>
+                    </li>
+                    <li>
+                      <p>Exhibitions & Displays</p>
+                    </li>
+                    <li>
+                      <p>Banners & Posters</p>
+                    </li>
+                    <li>
+                      <p>Flags & Outdoor Branding</p>
+                    </li>
+                  </ul>
+                  <a href="advertising.html" class="hvr-bounce-in service-btn">Explore Advertising</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="service_img">
+                <img data-aos="fade-left" src="/public/images/advertising.webp" alt="Signage" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service left">
+          <div class="row">
+            <div class="col-lg-4">
+              <div class="service_img">
+                <img data-aos="fade-left" src="/public/images/offset.webp" alt="Marketing" loading="lazy" />
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="service_text">
+                <h1>Digital & Offset Printing</h1>
+                <div class="content" data-aos="fade-left">
+                  <p>
+                    At Tarah Advertising, we deliver customized marketing solutions designed to
+                    enhance your brand visibility, strengthen recognition, and create a lasting
+                    impression through high-quality printed materials tailored to your identity.
+                  </p>
+                  <ul class="service_items">
+                    <li>
+                      <p>Business Card</p>
+                    </li>
+                    <li>
+                      <p>Brochure</p>
+                    </li>
+                    <li>
+                      <p>Flyers</p>
+                    </li>
+                    <li>
+                      <p>Paper bags</p>
+                    </li>
+                    <li>
+                      <p>Stickers</p>
+                    </li>
+                    <li>
+                      <p>Tag & Labels</p>
+                    </li>
+                    <li>
+                      <p>Menus</p>
+                    </li>
+                    <li>
+                      <p>Fast Food Boxes</p>
+                    </li>
+                  </ul>
+                  <a href="printing.html" class="hvr-bounce-in service-btn">Explore Printing Solutions</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service right">
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="service_text">
+                <h1>Office Essentials</h1>
+                <div class="content" data-aos="fade-left">
+                  <p>
+                    At Tarah Advertising, we offer custom office essentials designed to enhance
+                    your brand’s professionalism and create a consistent corporate identity across
+                    all stationery and office materials.
+                  </p>
+                  <ul class="service_items">
+                    <li>
+                      <p>Letterheads</p>
+                    </li>
+                    <li>
+                      <p>Envelopes</p>
+                    </li>
+                    <li>
+                      <p>Lanyards & Office ID Cards</p>
+                    </li>
+                    <li>
+                      <p>Certificates</p>
+                    </li>
+                    <li>
+                      <p>Name Badges</p>
+                    </li>
+                    <li>
+                      <p>Bill books</p>
+                    </li>
+                    <li>
+                      <p>Self-Ink Stamps</p>
+                    </li>
+                  </ul>
+                  <a href="office-essentials.html" class="hvr-bounce-in service-btn">Explore Office Essentials</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="service_img" id="office_img">
+                <img data-aos="fade-left" src="/public/images/stationary.webp" alt="Stationery" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service left">
+          <div class="row">
+            <div class="col-lg-4">
+              <div class="service_img">
+                <img data-aos="fade-left" src="/public/images/gift.webp" alt="Corporate" loading="lazy" />
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="service_text">
+                <h1>Gifts & Promotions</h1>
+                <div class="content" data-aos="fade-left">
+                  <p>
+                    At Tarah Advertising, we provide custom promotional products that help
+                    businesses increase brand visibility and create lasting impressions through
+                    high-quality, branded merchandise tailored to your identity.
+                  </p>
+                  <ul class="service_items">
+                    <li>
+                      <p>Diaries & Note Books</p>
+                    </li>
+                    <li>
+                      <p>Mugs & Water Bottles</p>
+                    </li>
+                    <li>
+                      <p>Pens</p>
+                    </li>
+                    <li>
+                      <p>T-Shirts</p>
+                    </li>
+                    <li>
+                      <p>Caps</p>
+                    </li>
+                    <li>
+                      <p>Mouse Pad</p>
+                    </li>
+                  </ul>
+                  <a href="gifts-promotions.html" class="hvr-bounce-in service-btn">Explore Gifts & Promotions</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="service right">
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="service_text">
+                <h1>NFC Solutions</h1>
+                <div class="content" data-aos="fade-left">
+                  <p>
+                    At Tarah Advertising, we provide smart NFC solutions that modernize business
+                    networking and enhance customer interaction through innovative contactless
+                    technology. Our NFC products are designed to make your brand look
+                    professional, memorable, and future-ready.
+                  </p>
+                  <ul class="service_items">
+                    <li>
+                      <p>NFC Band</p>
+                    </li>
+                    <li>
+                      <p>NFC Ring</p>
+                    </li>
+                    <li>
+                      <p>NFC Tag</p>
+                    </li>
+                    <li>
+                      <p>NFC Chip</p>
+                    </li>
+                    <li>
+                      <p>NFC Sticker</p>
+                    </li>
+                    <li>
+                      <p>NFC Keychain</p>
+                    </li>
+                  </ul>
+                  <a href="nfc.html" class="hvr-bounce-in service-btn">Explore NFC Solutions</a>
+                  <div style="clear: both"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="service_img">
+                <img data-aos="fade-right" src="/public/images/nfc.webp" alt="NFC Solutions" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="seperater">
+      <div class="container">
+        <div class="bg_div"></div>
+      </div>
+    </section>
+    <section class="why_choose_us" id="whychooseus">
+      <div class="container">
+        <div class="why_choose_us_wrapper">
+          <h1 class="heading">Why Choose Us</h1>
+          <ul>
+            <li data-aos="fade-up">
+              <div class="img">
+                <img src="/public/images/collab.png" alt="Collaborative Design" loading="lazy" />
+              </div>
+              <div class="text">
+                <h3>Collaborative Design</h3>
                 <p>
-                  We’re <span>Tarah Advertising</span>, a Dubai-based creative agency specializing
-                  in brand identity development and impactful design solutions across digital and
-                  print media. We create strong and memorable brand identities along with services
-                  including logo design, website design, social media creatives, advertising
-                  materials, signage, print solutions, business cards, NFC-enabled cards, all
-                  tailored to help your brand stand out in a competitive market. From concept to
-                  execution, we work closely with clients to ensure every detail reflects their
-                  vision, while also offering on-demand and on-site design support for added
-                  convenience and fast delivery. At Tarah Advertising, we combine creativity and
-                  strategy to build brands that leave a lasting impression.
+                  We work closely with you to create custom, creative, and result-driven design
+                  solutions that align with your brand vision, business goals, and market
+                  presence, ensuring impactful and professional results.
                 </p>
-                <div class="menu_wrapper">
-                  <a href="tel:+971581510921" id="call">
-                    <img src="/public/images/reciever.svg" alt="call icon" />
-                  </a>
-                  <a
-                    href="//api.whatsapp.com/send?phone=971581510921&text=Hi, I’d like to learn more about your advertising services. Could you please provide me with more details? Thank you!"
-                    target="_blank"
-                    id="whatsapp"
-                  >
-                    <img src="/public/images/whatsapp-white.svg" alt="whatsapp icon" />
-                  </a>
-                  <a href="/public/tarah_profile.pdf" target="_blank" id="downloadProfile">
-                    <img src="/public/images/download.svg" alt="download icon" />
-                  </a>
-                </div>
               </div>
-            </div>
-            <div class="col-lg-3 hide_on_mobile">
-              <div class="who_we_are_logo">
-                <img src="/public/images/logo_red.png" alt="logo" />
+            </li>
+            <li data-aos="fade-up">
+              <div class="img">
+                <img src="/public/images/end2end.png" alt="End-to-End Service" loading="lazy" />
               </div>
-            </div>
-          </div>
+              <div class="text">
+                <h3>End-to-End Service</h3>
+                <p>
+                  From concept and design to production and delivery, we manage every stage with
+                  precision to provide a smooth, hassle-free experience and deliver high-quality,
+                  professional results that elevate your brand.
+                </p>
+              </div>
+            </li>
+            <li data-aos="fade-up" class="margin_bottom_0">
+              <div class="img">
+                <img src="/public/images/commitment.png" alt="Commitment" loading="lazy" />
+              </div>
+              <div class="text">
+                <h3>Your Design, Our Commitment</h3>
+                <p>
+                  Once your project is approved, our expert team handles every detail with
+                  precision, ensuring high-quality execution, timely delivery, and professional
+                  results that reflect your brand perfectly.
+                </p>
+              </div>
+            </li>
+            <li data-aos="fade-up" class="margin_bottom_0">
+              <div class="img">
+                <img src="/public/images/affordable.png" alt="Affordable" loading="lazy" />
+              </div>
+              <div class="text">
+                <h3>Affordable Quality</h3>
+                <p>
+                  Get high-quality design and branding solutions at cost-effective prices,
+                  delivering exceptional value, professional results, and maximum impact for your
+                  business budget.
+                </p>
+              </div>
+            </li>
+          </ul>
         </div>
-      </section>
-      <section class="seperater">
-        <div class="container">
-          <div class="bg_div"></div>
-        </div>
-      </section>
-      <section class="what_we_do" id="whatwedo">
-        <div class="container">
-          <h1 class="heading">What We Do</h1>
-          <div class="service left" style="margin-top: 10px">
-            <div class="row">
-              <div class="col-lg-4">
-                <div class="service_img">
-                  <img
-                    data-aos="fade-left"
-                    src="/public/images/web.webp"
-                    alt="Website Design"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-              <div class="col-lg-8">
-                <div class="service_text">
-                  <h1>Web Designing</h1>
-                  <div class="content" data-aos="fade-left">
-                    <p>
-                      At Tarah Advertising, we create SEO-friendly, responsive websites that enhance
-                      your online presence, build trust, and deliver a smooth user experience across
-                      all devices.
-                    </p>
-                    <ul class="service_items">
-                      <li>
-                        <p>Custom Design</p>
-                      </li>
-                      <li>
-                        <p>Responsive Layout</p>
-                      </li>
-                      <li>
-                        <p>Website Types</p>
-                      </li>
-                      <li>
-                        <p>Web Hosting</p>
-                      </li>
-                      <li>
-                        <p>Business Email</p>
-                      </li>
-                    </ul>
-                    <a href="web-design.html" class="hvr-bounce-in service-btn"
-                      >Explore Web Designing</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="service right">
-            <div class="row">
-              <div class="col-lg-8">
-                <div class="service_text">
-                  <h1>Logo & Branding</h1>
-                  <div class="content" data-aos="fade-left">
-                    <p>
-                      At Tarah Advertising, we believe branding is more than a logo—it is the
-                      identity of your business. As a leading branding agency in Dubai, we create
-                      strong, memorable brands through strategy, design, and consistency that help
-                      your business stand out and connect with the right audience.
-                    </p>
-                    <ul class="service_items">
-                      <li>
-                        <p>Brand Strategy Development</p>
-                      </li>
-                      <li>
-                        <p>Logo Design</p>
-                      </li>
-
-                      <li>
-                        <p>Visual Identity</p>
-                      </li>
-                      <li>
-                        <p>Brand Guidelines</p>
-                      </li>
-                    </ul>
-                    <a href="branding.html" class="hvr-bounce-in service-btn">Explore Branding</a>
-                  </div>
-                </div>
-              </div>
-              <div class="col-lg-4">
-                <div class="service_img">
-                  <img
-                    data-aos="fade-left"
-                    src="/public/images/logo.webp"
-                    alt="Branding"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="service left">
-            <div class="row">
-              <div class="col-lg-4">
-                <div class="service_img">
-                  <img
-                    data-aos="fade-left"
-                    src="/public/images/digital.webp"
-                    alt="Digital Marketing"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-              <div class="col-lg-8">
-                <div class="service_text">
-                  <h1>Digital Marketing</h1>
-                  <div class="content" data-aos="fade-left">
-                    <p>
-                      At Tarah Advertising, we deliver creative social media solutions that help
-                      your brand stand out, engage audiences, and build a strong digital presence
-                      through impactful content and strategy.
-                    </p>
-                    <ul class="service_items">
-                      <li>
-                        <p>Audience Growth</p>
-                      </li>
-                      <li>
-                        <p>Content Creation</p>
-                      </li>
-                      <li>
-                        <p>Creative Campaigns</p>
-                      </li>
-                      <li>
-                        <p>Interactive Promotions</p>
-                      </li>
-                    </ul>
-                    <a href="Digital Marketing.html" class="hvr-bounce-in service-btn"
-                      >Explore Digital Marketing</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="service right">
-            <div class="row">
-              <div class="col-lg-8">
-                <div class="service_text">
-                  <h1>Advertising</h1>
-                  <div class="content" data-aos="fade-left">
-                    <p>
-                      At Tarah Advertising, we provide high-quality indoor and outdoor graphic
-                      solutions with a strong focus on customer service, creativity, and precision.
-                      Our customizable designs help your brand stand out with bold, professional,
-                      and eye-catching visuals across all spaces.
-                    </p>
-                    <ul class="service_items">
-                      <li>
-                        <p>Nameboard</p>
-                      </li>
-                      <li>
-                        <p>Signage</p>
-                      </li>
-                      <li>
-                        <p>Wall Graphics</p>
-                      </li>
-                      <li>
-                        <p>Glass Frosting & Stickers</p>
-                      </li>
-                      <li>
-                        <p>Exhibitions & Displays</p>
-                      </li>
-                      <li>
-                        <p>Banners & Posters</p>
-                      </li>
-                      <li>
-                        <p>Flags & Outdoor Branding</p>
-                      </li>
-                    </ul>
-                    <a href="advertising.html" class="hvr-bounce-in service-btn"
-                      >Explore Advertising</a
-                    >
-                  </div>
-                </div>
-              </div>
-              <div class="col-lg-4">
-                <div class="service_img">
-                  <img
-                    data-aos="fade-left"
-                    src="/public/images/advertising.webp"
-                    alt="Signage"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="service left">
-            <div class="row">
-              <div class="col-lg-4">
-                <div class="service_img">
-                  <img
-                    data-aos="fade-left"
-                    src="/public/images/offset.webp"
-                    alt="Marketing"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-              <div class="col-lg-8">
-                <div class="service_text">
-                  <h1>Digital & Offset Printing</h1>
-                  <div class="content" data-aos="fade-left">
-                    <p>
-                      At Tarah Advertising, we deliver customized marketing solutions designed to
-                      enhance your brand visibility, strengthen recognition, and create a lasting
-                      impression through high-quality printed materials tailored to your identity.
-                    </p>
-                    <ul class="service_items">
-                      <li>
-                        <p>Business Card</p>
-                      </li>
-                      <li>
-                        <p>Brochure</p>
-                      </li>
-                      <li>
-                        <p>Flyers</p>
-                      </li>
-                      <li>
-                        <p>Paper bags</p>
-                      </li>
-                      <li>
-                        <p>Stickers</p>
-                      </li>
-                      <li>
-                        <p>Tag & Labels</p>
-                      </li>
-                      <li>
-                        <p>Menus</p>
-                      </li>
-                      <li>
-                        <p>Fast Food Boxes</p>
-                      </li>
-                    </ul>
-                    <a href="nfc.html" class="hvr-bounce-in service-btn">Explore NFC Solutions</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="service right">
-            <div class="row">
-              <div class="col-lg-8">
-                <div class="service_text">
-                  <h1>Office Essentials</h1>
-                  <div class="content" data-aos="fade-left">
-                    <p>
-                      At Tarah Advertising, we offer custom office essentials designed to enhance
-                      your brand’s professionalism and create a consistent corporate identity across
-                      all stationery and office materials.
-                    </p>
-                    <ul class="service_items">
-                      <li>
-                        <p>Letterheads</p>
-                      </li>
-                      <li>
-                        <p>Envelopes</p>
-                      </li>
-                      <li>
-                        <p>Lanyards & Office ID Cards</p>
-                      </li>
-                      <li>
-                        <p>Certificates</p>
-                      </li>
-                      <li>
-                        <p>Name Badges</p>
-                      </li>
-                      <li>
-                        <p>Bill books</p>
-                      </li>
-                      <li>
-                        <p>Self-Ink Stamps</p>
-                      </li>
-                    </ul>
-                    <a href="nfc.html" class="hvr-bounce-in service-btn">Explore NFC Solutions</a>
-                  </div>
-                </div>
-              </div>
-              <div class="col-lg-4">
-                <div class="service_img" id="office_img">
-                  <img
-                    data-aos="fade-left"
-                    src="/public/images/stationary.webp"
-                    alt="Stationery"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="service left">
-            <div class="row">
-              <div class="col-lg-4">
-                <div class="service_img">
-                  <img
-                    data-aos="fade-left"
-                    src="/public/images/gift.webp"
-                    alt="Corporate"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-              <div class="col-lg-8">
-                <div class="service_text">
-                  <h1>Gifts & Promotions</h1>
-                  <div class="content" data-aos="fade-left">
-                    <p>
-                      At Tarah Advertising, we provide custom promotional products that help
-                      businesses increase brand visibility and create lasting impressions through
-                      high-quality, branded merchandise tailored to your identity.
-                    </p>
-                    <ul class="service_items">
-                      <li>
-                        <p>Diaries & Note Books</p>
-                      </li>
-                      <li>
-                        <p>Mugs & Water Bottles</p>
-                      </li>
-                      <li>
-                        <p>Pens</p>
-                      </li>
-                      <li>
-                        <p>T-Shirts</p>
-                      </li>
-                      <li>
-                        <p>Caps</p>
-                      </li>
-                      <li>
-                        <p>Mouse Pad</p>
-                      </li>
-                    </ul>
-                    <a href="nfc.html" class="hvr-bounce-in service-btn">Explore NFC Solutions</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="service right">
-            <div class="row">
-              <div class="col-lg-8">
-                <div class="service_text">
-                  <h1>NFC Solutions</h1>
-                  <div class="content" data-aos="fade-left">
-                    <p>
-                      At Tarah Advertising, we provide smart NFC solutions that modernize business
-                      networking and enhance customer interaction through innovative contactless
-                      technology. Our NFC products are designed to make your brand look
-                      professional, memorable, and future-ready.
-                    </p>
-                    <ul class="service_items">
-                      <li>
-                        <p>NFC Band</p>
-                      </li>
-                      <li>
-                        <p>NFC Ring</p>
-                      </li>
-                      <li>
-                        <p>NFC Tag</p>
-                      </li>
-                      <li>
-                        <p>NFC Chip</p>
-                      </li>
-                      <li>
-                        <p>NFC Sticker</p>
-                      </li>
-                      <li>
-                        <p>NFC Keychain</p>
-                      </li>
-                    </ul>
-                    <a href="nfc.html" class="hvr-bounce-in service-btn">Explore NFC Solutions</a>
-                    <div style="clear: both"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-lg-4">
-                <div class="service_img">
-                  <img
-                    data-aos="fade-right"
-                    src="/public/images/nfc.webp"
-                    alt="NFC Solutions"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="seperater">
-        <div class="container">
-          <div class="bg_div"></div>
-        </div>
-      </section>
-      <section class="why_choose_us" id="whychooseus">
-        <div class="container">
-          <div class="why_choose_us_wrapper">
-            <h1 class="heading">Why Choose Us</h1>
-            <ul>
-              <li data-aos="fade-up">
-                <div class="img">
-                  <img src="/public/images/collab.png" alt="Collaborative Design" loading="lazy" />
-                </div>
-                <div class="text">
-                  <h3>Collaborative Design</h3>
-                  <p>
-                    We work closely with you to create custom, creative, and result-driven design
-                    solutions that align with your brand vision, business goals, and market
-                    presence, ensuring impactful and professional results.
-                  </p>
-                </div>
-              </li>
-              <li data-aos="fade-up">
-                <div class="img">
-                  <img src="/public/images/end2end.png" alt="End-to-End Service" loading="lazy" />
-                </div>
-                <div class="text">
-                  <h3>End-to-End Service</h3>
-                  <p>
-                    From concept and design to production and delivery, we manage every stage with
-                    precision to provide a smooth, hassle-free experience and deliver high-quality,
-                    professional results that elevate your brand.
-                  </p>
-                </div>
-              </li>
-              <li data-aos="fade-up" class="margin_bottom_0">
-                <div class="img">
-                  <img src="/public/images/commitment.png" alt="Commitment" loading="lazy" />
-                </div>
-                <div class="text">
-                  <h3>Your Design, Our Commitment</h3>
-                  <p>
-                    Once your project is approved, our expert team handles every detail with
-                    precision, ensuring high-quality execution, timely delivery, and professional
-                    results that reflect your brand perfectly.
-                  </p>
-                </div>
-              </li>
-              <li data-aos="fade-up" class="margin_bottom_0">
-                <div class="img">
-                  <img src="/public/images/affordable.png" alt="Affordable" loading="lazy" />
-                </div>
-                <div class="text">
-                  <h3>Affordable Quality</h3>
-                  <p>
-                    Get high-quality design and branding solutions at cost-effective prices,
-                    delivering exceptional value, professional results, and maximum impact for your
-                    business budget.
-                  </p>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-      <div id="footer-component"></div>
-    </div>
-
-    <!-- Mobile Contact Button -->
-    <button class="mobile-contact-btn" id="mobileContactBtn">Contact Us</button>
-
-    <!-- Mobile Contact Popup -->
-    <div class="mobile-contact-popup" id="mobileContactPopup">
-      <div class="popup-header">
-        <h3>Contact Us</h3>
-        <button class="close-btn" id="closeContactPopup">&times;</button>
       </div>
-      <div class="popup-content">
-        <a href="tel:+971581510921" class="contact-option call-option">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <div class="option-text">
-            <div class="option-title">Call Now</div>
-            <div class="option-desc">+971581510921</div>
-          </div>
-          <div class="option-arrow">→</div>
-        </a>
-        <a
-          href="https://wa.me/971581510921?text=Hi, I'd like to learn more about your advertising services. Could you please provide me with more details? Thank you!"
-          class="contact-option whatsapp-option"
-          target="_blank"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <div class="option-text">
-            <div class="option-title">WhatsApp Chat</div>
-            <div class="option-desc">Start a conversation</div>
-          </div>
-          <div class="option-arrow">→</div>
-        </a>
-      </div>
-    </div>
-    <!-- Mobile Contact Overlay -->
-    <div class="mobile-contact-overlay" id="mobileContactOverlay"></div>
+    </section>
+    <div id="footer-component"></div>
+  </div>
+</body>
 
-    <!-- Mobile Sticky Buttons -->
-    <div class="mobile-sticky-buttons">
-      <a href="tel:+971581510921" class="mobile-call-btn">
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        Call Now
-      </a>
-    </div>
-  </body>
 </html>
